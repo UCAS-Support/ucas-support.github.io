@@ -298,11 +298,77 @@
         .case-chip {
             padding: 8px 18px; border-radius: 50px; font-family: monospace;
             font-weight: 800; font-size: 1.05rem; direction: ltr;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .case-chip .chip-text {
+            font-family: 'Cairo', sans-serif; font-weight: 600;
+            font-size: 0.8rem; direction: rtl; opacity: 0.9;
         }
         .case-chip.good { background: #e2f0e2; color: #2f6b2f; border: 2px solid #2f6b2f; }
         .case-chip.bad { background: #fde8e8; color: #b91c1c; border: 2px solid #b91c1c; }
         [data-theme="dark"] .case-chip.good { background: #1a2a1a; color: #86ef86; border-color: #86ef86; }
         [data-theme="dark"] .case-chip.bad { background: #2a1a1a; color: #fca5a5; border-color: #fca5a5; }
+
+        /* ===== Ucas note: آلية كتابة Ucas الصحيحة ===== */
+        .ucas-note {
+            background: linear-gradient(135deg, rgba(0, 91, 170, 0.06), rgba(98, 187, 70, 0.08));
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-sm);
+            padding: 18px 20px;
+            margin: 18px 0;
+            text-align: center;
+        }
+        [data-theme="dark"] .ucas-note {
+            background: linear-gradient(135deg, rgba(0, 91, 170, 0.16), rgba(98, 187, 70, 0.12));
+        }
+        .ucas-note-head {
+            display: flex; align-items: center; justify-content: center;
+            gap: 8px; flex-wrap: wrap;
+            font-size: 1.05rem; font-weight: 800; color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .ucas-note-head i { color: var(--accent-dark); }
+        [data-theme="dark"] .ucas-note-head { color: var(--accent-light); }
+        [data-theme="dark"] .ucas-note-head i { color: var(--accent-light); }
+        .ucas-note p {
+            font-size: 0.98rem; color: var(--text-light);
+            margin: 0 0 14px; line-height: 1.9;
+        }
+        .ucas-note p strong { color: var(--text); }
+        [data-theme="dark"] .ucas-note p strong { color: var(--text); }
+
+        /* Letter-by-letter breakdown */
+        .letter-breakdown {
+            display: flex; flex-wrap: wrap; justify-content: center;
+            gap: 8px; margin-bottom: 16px;
+        }
+        .letter-box {
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            background: #fff; border: 2px solid var(--border-color);
+            border-radius: var(--radius-sm); padding: 10px 16px;
+            min-width: 84px; box-shadow: 0 3px 10px rgba(0, 91, 170, 0.1);
+        }
+        [data-theme="dark"] .letter-box { background: rgba(255, 255, 255, 0.05); }
+        .letter-box .letter {
+            font-family: monospace; font-size: 1.25rem; font-weight: 800;
+            color: var(--primary); direction: ltr; line-height: 1;
+        }
+        [data-theme="dark"] .letter-box .letter { color: var(--accent-light); }
+        .letter-box .letter-case {
+            font-size: 0.72rem; font-weight: 700;
+            color: var(--text-muted); white-space: nowrap;
+        }
+        .letter-box.highlight {
+            border-color: var(--accent-dark);
+            background: rgba(98, 187, 70, 0.16);
+            box-shadow: 0 4px 14px rgba(98, 187, 70, 0.28);
+        }
+        [data-theme="dark"] .letter-box.highlight {
+            background: rgba(98, 187, 70, 0.22);
+            border-color: var(--accent-light);
+        }
+        .letter-box.highlight .letter-case { color: var(--accent-dark); }
+        [data-theme="dark"] .letter-box.highlight .letter-case { color: var(--accent-light); }
 
         .login-img {
             display: block; max-width: 100%; width: 520px; margin: 20px auto 4px;
@@ -405,7 +471,17 @@
             .login-img { width: 100%; }
             .password-example { padding: 10px 16px; font-size: 0.95rem; }
             .password-example strong { font-size: 1.15rem; }
-            .case-chip { font-size: 0.95rem; padding: 6px 12px; }
+            .case-chip { font-size: 0.92rem; padding: 6px 12px; }
+            .case-chip .chip-text { font-size: 0.72rem; }
+
+            .ucas-note { padding: 14px 12px; }
+            .ucas-note-head { font-size: 0.95rem; }
+            .ucas-note p { font-size: 0.9rem; }
+            .letter-breakdown { gap: 6px; }
+            .letter-box { min-width: 62px; padding: 8px 10px; }
+            .letter-box .letter { font-size: 1.05rem; }
+            .letter-box .letter-case { font-size: 0.64rem; }
+
             .intro-img { max-width: 100%; }
             .inside-img { max-width: 100%; }
             .lesson-img { max-width: 100%; }
@@ -515,20 +591,57 @@
                         مثال: رقمك الوظيفي <strong dir="ltr">12345</strong> ⟵ كلمة المرور تصبح: <strong dir="ltr">12345@Ucas</strong>
                     </div>
 
-                    <div class="case-check">
-                        <span class="case-chip bad">✘ ucas</span>
-                        <span class="case-chip bad">✘ UCAS</span>
-                        <span class="case-chip bad">✘ uCas</span>
-                        <span class="case-chip good">✔ Ucas</span>
+                    <!-- ===== ملاحظة توضّح الآلية الصحيحة لكتابة Ucas ===== -->
+                    <div class="ucas-note">
+                        <div class="ucas-note-head">
+                            <i class="fa-solid fa-keyboard"></i>
+                            <span>📌 ملاحظة مهمة: الآلية الصحيحة لكتابة <strong dir="ltr">Ucas</strong> في كلمة المرور</span>
+                        </div>
+
+                        <p>
+                            كلمة <strong dir="ltr">Ucas</strong> في نهاية كلمة المرور تُكتب دائماً بنمط ثابت:
+                            الحرف الأول <strong>U</strong> يجب أن يكون <strong>كبيراً (Capital)</strong>،
+                            ثم الأحرف الثلاثة <strong dir="ltr">cas</strong> يجب أن تكون <strong>صغيرة (Small)</strong>.
+                            أي تغيير في حالة أي حرف &mdash; كبير مكان صغير أو العكس &mdash; يعتبر خطأ،
+                            ولن يتمكن النظام من تسجيل دخولك.
+                        </p>
+
+                        <!-- تحليل حرف بحرف -->
+                        <div class="letter-breakdown" aria-label="طريقة كتابة Ucas حرفاً حرفاً">
+                            <div class="letter-box highlight">
+                                <span class="letter">U</span>
+                                <span class="letter-case">حرف كبير</span>
+                            </div>
+                            <div class="letter-box">
+                                <span class="letter">c</span>
+                                <span class="letter-case">حرف صغير</span>
+                            </div>
+                            <div class="letter-box">
+                                <span class="letter">a</span>
+                                <span class="letter-case">حرف صغير</span>
+                            </div>
+                            <div class="letter-box">
+                                <span class="letter">s</span>
+                                <span class="letter-case">حرف صغير</span>
+                            </div>
+                        </div>
+
+                        <!-- مقارنة: الصحيحة والخاطئة -->
+                        <div class="case-check">
+                            <span class="case-chip good">✔ <span dir="ltr">Ucas</span><span class="chip-text">صحيحة</span></span>
+                            <span class="case-chip bad">✘ <span dir="ltr">ucas</span><span class="chip-text">كل الحروف صغيرة</span></span>
+                            <span class="case-chip bad">✘ <span dir="ltr">UCAS</span><span class="chip-text">كل الحروف كبيرة</span></span>
+                            <span class="case-chip bad">✘ <span dir="ltr">uCas</span><span class="chip-text">U صغيرة و C كبيرة</span></span>
+                        </div>
                     </div>
+
+                    <!-- صورة توضيحية لتسهيل الفهم -->
+                    <img src="login.png" alt="توضيح كتابة كلمة المرور: رقمك الوظيفي ثم @ ثم Ucas" class="login-img" onerror="this.style.display='none'" />
+
+                    <p class="credential-note">
+                        <strong>تذكّر دائماً:</strong> حرف <strong>U</strong> في كلمة المرور يجب أن يكون <strong>كبيراً (Capital)</strong>، وباقي الحروف <strong>cas</strong> صغيرة. هذه هي الطريقة الوحيدة التي يقبلها النظام.
+                    </p>
                 </div>
-
-                <!-- صورة توضيحية لتسهيل الفهم -->
-                <img src="login.png" alt="توضيح كتابة كلمة المرور: رقمك الوظيفي ثم @ ثم Ucas" class="login-img" onerror="this.style.display='none'" />
-
-                <p class="credential-note">
-                    <strong>تذكّر دائماً:</strong> حرف <strong>U</strong> في كلمة المرور يجب أن يكون <strong>كبيراً (Capital)</strong>، وباقي الحروف <strong>cas</strong> صغيرة.
-                </p>
             </div>
         </section>
 
@@ -811,7 +924,7 @@
             </div>
         </section>
 
-        <!-- ================= 8. ملخص في 5 خطوات ================= -->
+        <!-- ================= 11. ملخص في 5 خطوات ================= -->
         <section class="section" id="summary">
             <div class="section-header">
                 <span class="num">✓</span>
