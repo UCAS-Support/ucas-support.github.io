@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="description" content="دليل المستخدم المبسط لمركز الخدمات الطلابية الرقمي - UCAS" />
+    <title>دليل استخدام مركز الخدمات الطلابية الرقمي - UCAS</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --primary: #005baa;
+            --primary-light: #0077cc;
+            --primary-dark: #004080;
+            --accent: #62bb46;
+            --accent-light: #7bd45e;
+            --accent-dark: #4a9a35;
+            --bg: #f0f5fa;
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --text: #1a1a2e;
+            --text-light: #4a5265;
+            --text-muted: #7a8295;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.14);
+            --radius: 18px;
+            --radius-sm: 12px;
+            --transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --border-color: rgba(0, 91, 170, 0.12);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0a0e17;
+            --card-bg: rgba(20, 30, 50, 0.95);
+            --text: #e8e8e8;
+            --text-light: #b0b0c0;
+            --text-muted: #8888a0;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+
+        /* Loader */
+        .loader-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex; align-items: center; justify-content: center;
+            z-index: 99999; transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .loader-container.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-container .loader-content { text-align: center; color: #fff; }
+        .loader-container .loader-icon { font-size: 60px; animation: pulseLoader 1.6s infinite; }
+        .loader-container .loader-text { font-size: 1.3rem; font-weight: 700; margin-top: 16px; letter-spacing: 1px; }
+        @keyframes pulseLoader { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.15); opacity: 0.7; } }
+
+        /* Progress */
+        .scroll-progress {
+            position: fixed; top: 0; left: 0; width: 0%; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 9998; transition: width 0.08s ease;
+            box-shadow: 0 0 12px rgba(98, 187, 70, 0.4);
+        }
+
+        /* Dark toggle */
+        .dark-mode-toggle {
+            position: fixed; top: 18px; left: 18px; width: 48px; height: 48px;
+            border-radius: 50%; background: var(--card-bg); border: 2px solid var(--accent);
+            color: var(--accent); font-size: 20px; cursor: pointer; z-index: 999;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s ease; box-shadow: var(--shadow);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        }
+        .dark-mode-toggle:hover { transform: rotate(180deg) scale(1.1); background: var(--primary); color: #fff; }
+
+        /* Cover */
+        .guide-cover {
+            background: linear-gradient(145deg, var(--primary) 0%, var(--primary-dark) 70%, var(--primary-light) 100%);
+            color: #fff; padding: 60px 30px 50px; text-align: center;
+            position: relative; overflow: hidden; min-height: 350px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1;
+        }
+        .guide-cover::before {
+            content: ''; position: absolute; top: -60%; right: -20%;
+            width: 600px; height: 600px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04); pointer-events: none;
+        }
+        .guide-cover .cover-logo {
+            max-width: 180px; margin-bottom: 20px; background: #fff; padding: 10px; border-radius: 12px;
+            position: relative; z-index: 1; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .guide-cover .cover-badge {
+            background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px); padding: 6px 28px; border-radius: 50px;
+            font-size: 0.95rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2); display: inline-block;
+            position: relative; z-index: 1;
+        }
+        .guide-cover h1 {
+            font-size: 2.2rem; font-weight: 900; margin-bottom: 8px; position: relative; z-index: 1;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); line-height: 1.3;
+        }
+        .guide-cover .cover-subtitle { font-size: 1.1rem; font-weight: 400; opacity: 0.9; position: relative; z-index: 1; }
+
+        /* Content */
+        .guide-content {
+            flex: 1; max-width: 900px; margin: 0 auto;
+            padding: 40px 24px 60px; width: 100%; position: relative; z-index: 1;
+        }
+
+        /* Sections */
+        .section { margin-bottom: 45px; }
+        .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+        .section-header .num {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff; width: 42px; height: 42px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 1.1rem; flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 91, 170, 0.25);
+        }
+        .section-header h2 {
+            font-size: 1.6rem; font-weight: 800; color: var(--primary);
+            border-bottom: 4px solid var(--accent); padding-bottom: 4px;
+            display: inline-block; margin: 0;
+        }
+
+        /* Cards & Steps */
+        .guide-card {
+            background: var(--card-bg); backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px); padding: 24px 28px;
+            border-radius: var(--radius); box-shadow: var(--shadow);
+            border: 1px solid var(--border-color); transition: all var(--transition);
+            margin-bottom: 20px;
+        }
+        .guide-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--accent); }
+
+        .step-list { list-style: none; padding: 0; margin: 0; }
+        .step-list li {
+            position: relative; padding-right: 45px; margin-bottom: 18px;
+            font-size: 1.05rem; color: var(--text);
+        }
+        .step-list li:last-child { margin-bottom: 0; }
+        .step-list li::before {
+            content: attr(data-step);
+            position: absolute; right: 0; top: 2px;
+            width: 30px; height: 30px; background: var(--accent); color: #fff;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 0.9rem; box-shadow: 0 2px 8px rgba(98,187,70,0.3);
+        }
+
+        /* Link inside steps */
+        .link {
+            color: var(--primary); font-weight: 700; text-decoration: none;
+            border-bottom: 2px dotted var(--primary); direction: ltr; display: inline-block;
+            transition: color 0.3s ease, border-color 0.3s ease;
+            word-break: break-all;
+        }
+        .link:hover { color: var(--accent-dark); border-bottom-color: var(--accent-dark); }
+        [data-theme="dark"] .link { color: var(--accent-light); border-bottom-color: var(--accent-light); }
+        [data-theme="dark"] .link:hover { color: #fff; border-bottom-color: #fff; }
+
+        /* Intro Banner */
+        .intro-banner {
+            display: flex; gap: 18px; align-items: flex-start;
+            background: linear-gradient(135deg, rgba(0, 91, 170, 0.07), rgba(98, 187, 70, 0.09));
+            border: 1px solid var(--border-color);
+            border-right: 6px solid var(--primary);
+            border-radius: var(--radius); padding: 22px 26px; margin-bottom: 35px;
+            box-shadow: var(--shadow);
+        }
+        .intro-banner .intro-icon {
+            flex-shrink: 0; width: 54px; height: 54px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; box-shadow: 0 4px 12px rgba(0, 91, 170, 0.3);
+        }
+        .intro-banner .intro-body { flex: 1; min-width: 0; }
+        .intro-banner h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 8px; }
+        .intro-banner p { color: var(--text-light); font-size: 1rem; margin: 0; }
+        [data-theme="dark"] .intro-banner { background: linear-gradient(135deg, rgba(0, 91, 170, 0.12), rgba(98, 187, 70, 0.1)); }
+
+        /* Intro figure (mock.png) */
+        .intro-figure {
+            margin: 16px 0 0; text-align: center;
+        }
+        .intro-img {
+            display: block; width: 100%; max-width: 520px; margin: 0 auto;
+            border-radius: var(--radius-sm); border: 1px solid var(--border-color);
+            box-shadow: var(--shadow); background: #fff;
+        }
+        .intro-figure figcaption {
+            font-size: 0.88rem; color: var(--text-muted); margin-top: 8px; font-weight: 600;
+        }
+
+        /* Inside interface figure (inside.png) */
+        .inside-figure {
+            margin: 0 0 22px; text-align: center;
+        }
+        .inside-img {
+            display: block; width: 100%; max-width: 720px; margin: 0 auto;
+            border-radius: var(--radius-sm); border: 2px solid var(--border-color);
+            box-shadow: var(--shadow); background: #fff;
+        }
+        .inside-figure figcaption {
+            font-size: 0.9rem; color: var(--text-muted); margin-top: 10px; font-weight: 600;
+        }
+
+        /* Lesson screenshots (chats.png / reply.png / status.png / note.png) */
+        .lesson-figure {
+            margin: 18px 0 10px; text-align: center;
+        }
+        .lesson-img {
+            display: block; width: 100%; max-width: 720px; margin: 0 auto;
+            border-radius: var(--radius-sm); border: 2px solid var(--border-color);
+            box-shadow: var(--shadow); background: #fff;
+        }
+        .lesson-figure figcaption {
+            font-size: 0.9rem; color: var(--text-muted); margin-top: 10px; font-weight: 600;
+        }
+
+        /* Highlight Box for Login */
+        .login-highlight {
+            background: #fefce8; border: 2px dashed #f5a623; border-radius: var(--radius);
+            padding: 24px; margin: 20px 0; text-align: center;
+            box-shadow: var(--shadow);
+        }
+        [data-theme="dark"] .login-highlight { background: rgba(245, 166, 35, 0.1); border-color: #f5a623; }
+        .login-highlight h3 { color: #b7791f; margin-bottom: 15px; font-size: 1.3rem; }
+        [data-theme="dark"] .login-highlight h3 { color: #fbbf24; }
+
+        .credential-item { margin-bottom: 18px; }
+        .credential-label {
+            font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 8px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .credential-label i { color: var(--accent-dark); }
+        [data-theme="dark"] .credential-label i { color: var(--accent-light); }
+
+        .credential-value {
+            display: inline-block; background: var(--bg); border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm); padding: 10px 18px; font-family: monospace;
+            font-size: 1.15rem; font-weight: 700; color: var(--primary);
+            direction: ltr; box-shadow: 0 2px 8px rgba(0, 91, 170, 0.08);
+        }
+        [data-theme="dark"] .credential-value { color: var(--accent-light); }
+
+        /* Password Formula */
+        .password-formula {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+            gap: 10px; margin: 14px 0 18px;
+        }
+        .formula-part {
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            background: #fff; border: 2px solid var(--primary); border-radius: var(--radius-sm);
+            padding: 10px 18px; min-width: 110px;
+            box-shadow: 0 3px 10px rgba(0, 91, 170, 0.12);
+        }
+        [data-theme="dark"] .formula-part { background: rgba(0, 91, 170, 0.15); }
+        .formula-value { font-family: monospace; font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+        [data-theme="dark"] .formula-value { color: var(--accent-light); }
+        .formula-tag { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+        .formula-symbol { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+
+        .password-example {
+            display: inline-block; margin: 6px auto 10px;
+            background: linear-gradient(135deg, rgba(98, 187, 70, 0.15), rgba(0, 91, 170, 0.1));
+            border: 2px dashed var(--accent); border-radius: var(--radius-sm);
+            padding: 12px 24px; font-size: 1.05rem; color: var(--text);
+        }
+        .password-example strong {
+            font-family: monospace; font-size: 1.35rem; color: var(--accent-dark);
+            direction: ltr; display: inline-block; margin: 0 4px;
+        }
+        [data-theme="dark"] .password-example strong { color: var(--accent-light); }
+
+        /* Case check chips */
+        .case-check {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px;
+        }
+        .case-chip {
+            padding: 8px 18px; border-radius: 50px; font-family: monospace;
+            font-weight: 800; font-size: 1.05rem; direction: ltr;
+        }
+        .case-chip.good { background: #e2f0e2; color: #2f6b2f; border: 2px solid #2f6b2f; }
+        .case-chip.bad { background: #fde8e8; color: #b91c1c; border: 2px solid #b91c1c; }
+        [data-theme="dark"] .case-chip.good { background: #1a2a1a; color: #86ef86; border-color: #86ef86; }
+        [data-theme="dark"] .case-chip.bad { background: #2a1a1a; color: #fca5a5; border-color: #fca5a5; }
+
+        .login-img {
+            display: block; max-width: 100%; width: 520px; margin: 20px auto 4px;
+            border-radius: var(--radius-sm); border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .credential-note {
+            font-size: 0.95rem; color: var(--text-muted); margin-top: 14px;
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px; margin-top: 15px;
+        }
+        .info-card {
+            background: var(--card-bg); padding: 20px; border-radius: var(--radius-sm);
+            border-right: 5px solid var(--primary); box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        .info-card h4 {
+            color: var(--primary); font-size: 1.1rem; margin-bottom: 8px;
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+        .info-card p { font-size: 0.95rem; color: var(--text-light); margin: 0; }
+
+        /* Numbered badge inside info-card heads */
+        .info-num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 26px; height: 26px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff; font-size: 0.85rem; font-weight: 800;
+            box-shadow: 0 3px 8px rgba(0, 91, 170, 0.3);
+            flex-shrink: 0;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-block; padding: 4px 12px; border-radius: 50px;
+            font-size: 0.85rem; font-weight: 700; margin-left: 5px;
+        }
+        .status-open { background: #e2f0e2; color: #2f6b2f; }
+        .status-pending { background: #fef3e2; color: #b7791f; }
+        .status-resolved { background: #e0e7ff; color: #3730a3; }
+        [data-theme="dark"] .status-open { background: #1a2a1a; color: #86ef86; }
+        [data-theme="dark"] .status-pending { background: #3b2a1a; color: #fbbf24; }
+        [data-theme="dark"] .status-resolved { background: #1e1b4b; color: #a5b4fc; }
+
+        /* Note Box */
+        .note-box {
+            background: #f0fdf4; border-right: 6px solid var(--accent);
+            padding: 18px 24px; border-radius: var(--radius-sm);
+            margin: 14px 0; border: 1px solid rgba(98,187,70,0.2);
+            font-size: 1rem; color: var(--text);
+        }
+        [data-theme="dark"] .note-box { background: rgba(98,187,70,0.08); border-color: rgba(98,187,70,0.3); }
+        .note-box strong { color: var(--accent-dark); }
+        [data-theme="dark"] .note-box strong { color: var(--accent-light); }
+
+        /* Footer */
+        .guide-footer {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff; text-align: center; padding: 30px 20px;
+            margin-top: 20px; position: relative; overflow: hidden;
+        }
+        .guide-footer p { position: relative; z-index: 1; margin: 4px 0; font-size: 1rem; }
+        .guide-footer .footer-copy { font-size: 0.9rem; opacity: 0.7; font-weight: 300; }
+
+        /* Back to top */
+        .back-to-top {
+            position: fixed; bottom: 28px; left: 28px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: #fff; width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; cursor: pointer;
+            box-shadow: 0 6px 24px rgba(98, 187, 70, 0.35);
+            opacity: 0; visibility: hidden; transition: all 0.4s ease;
+            z-index: 999; border: none; text-decoration: none;
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-6px) scale(1.05); box-shadow: 0 10px 32px rgba(98, 187, 70, 0.5); }
+
+        @media (max-width: 700px) {
+            .guide-content { padding: 20px 14px 40px; }
+            .guide-cover { padding: 40px 18px 30px; min-height: 280px; }
+            .guide-cover h1 { font-size: 1.6rem; }
+            .guide-cover .cover-logo { max-width: 140px; }
+            .section-header .num { width: 34px; height: 34px; font-size: 0.9rem; }
+            .section-header h2 { font-size: 1.3rem; }
+            .guide-card { padding: 18px; }
+            .step-list li { font-size: 0.95rem; padding-right: 38px; }
+            .back-to-top { width: 44px; height: 44px; font-size: 17px; bottom: 20px; left: 20px; }
+            .dark-mode-toggle { width: 42px; height: 42px; font-size: 17px; top: 14px; left: 14px; }
+
+            .intro-banner { flex-direction: column; padding: 18px; gap: 12px; }
+            .formula-part { min-width: 85px; padding: 8px 12px; }
+            .formula-value { font-size: 1.1rem; }
+            .formula-symbol { font-size: 1.3rem; }
+            .login-img { width: 100%; }
+            .password-example { padding: 10px 16px; font-size: 0.95rem; }
+            .password-example strong { font-size: 1.15rem; }
+            .case-chip { font-size: 0.95rem; padding: 6px 12px; }
+            .intro-img { max-width: 100%; }
+            .inside-img { max-width: 100%; }
+            .lesson-img { max-width: 100%; }
+            .info-num { width: 22px; height: 22px; font-size: 0.78rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div class="loader-container" id="loader">
+        <div class="loader-content">
+            <div class="loader-icon">💬</div>
+            <div class="loader-text">جاري تحميل الدليل ...</div>
+        </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Dark toggle -->
+    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="تبديل الوضع الليلي">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <!-- COVER -->
+    <header class="guide-cover" id="top">
+        <!-- تأكد من وضع صورة الشعار في نفس المجلد وتسميتها logo.png -->
+        <img src="logo.png" alt="شعار مركز الخدمات الطلابية الرقمي" class="cover-logo" onerror="this.style.display='none'" />
+
+        <span class="cover-badge">💬 دليل الاستخدام المبسط</span>
+        <h1>دليل استخدام مركز الخدمات الطلابية الرقمي</h1>
+        <div class="cover-subtitle">مركز الخدمات الطلابية الرقمي &mdash; UCAS</div>
+    </header>
+
+    <!-- CONTENT -->
+    <div class="guide-content">
+
+        <!-- ================= مقدمة: ما هو مركز الخدمات الطلابية الرقمي ================= -->
+        <div class="intro-banner">
+            <div class="intro-icon"><i class="fa-solid fa-circle-info"></i></div>
+            <div class="intro-body">
+                <h3>ما هو مركز الخدمات الطلابية الرقمي؟ ولماذا هو مهم؟</h3>
+                <p>
+                    هو قناة التواصل الرسمية والمباشرة بين الطالب والموظف المختص في الكلية. من خلاله يستطيع الطالب أن يطرح استفساره أو طلبه على الموظف المسؤول مباشرةً &mdash; بدلاً من أن يتواصل مع الموظفين على مختلف وسائل التواصل الاجتماعي، أو ينتظر دوره في مجموعات الواتسآب أو التليجرام أو ما شابه.
+                    هذا يوفّر وقت الطالب والموظف، ويضمن وصول الطلب إلى الشخص الصحيح من أول مرة، ويحافظ على خصوصية بيانات الطالب، ويُسرّع الرد وإنجاز الخدمة.
+                </p>
+
+                <!-- صورة تعريفية عن المركز -->
+                <figure class="intro-figure">
+                    <img src="mock.png" alt="صورة توضيحية لمركز الخدمات الطلابية الرقمي" class="intro-img"
+                         onerror="this.parentElement.style.display='none'" />
+                    <figcaption>مركز الخدمات الطلابية الرقمي &mdash; القناة الرسمية بين الطالب والموظف</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <!-- ================= 1. تسجيل الدخول ================= -->
+        <section class="section" id="login">
+            <div class="section-header">
+                <span class="num">1</span>
+                <h2>كيف تسجّل الدخول إلى حسابك؟</h2>
+            </div>
+
+            <div class="guide-card">
+                <ol class="step-list">
+                    <li data-step="1">افتح متصفح الإنترنت (Chrome أو Edge).</li>
+                    <li data-step="2">
+                        اذهب إلى رابط مركز الخدمات الطلابية الرقمي الخاص بالمؤسسة:
+                        <a href="https://help.ucas.edu.ps" target="_blank" rel="noopener" class="link">https://help.ucas.edu.ps</a>
+                    </li>
+                    <li data-step="3">أدخل البريد الإلكتروني وكلمة المرور (التفاصيل أدناه).</li>
+                    <li data-step="4">اضغط على زر <strong>تسجيل الدخول (Sign in)</strong>.</li>
+                </ol>
+            </div>
+
+            <div class="login-highlight">
+                <h3>🔑 بيانات الدخول الخاصة بك</h3>
+
+                <div class="credential-item">
+                    <div class="credential-label"><i class="fa-solid fa-envelope"></i> البريد الإلكتروني</div>
+                    <div class="credential-value">user@ucas.edu.ps</div>
+                </div>
+
+                <div class="credential-item">
+                    <div class="credential-label"><i class="fa-solid fa-key"></i> كلمة المرور &mdash; تتكوّن من 3 أجزاء فقط</div>
+
+                    <div class="password-formula">
+                        <div class="formula-part">
+                            <span class="formula-value">رقمك الوظيفي</span>
+                            <span class="formula-tag">مثال: 12345</span>
+                        </div>
+                        <span class="formula-symbol">+</span>
+                        <div class="formula-part">
+                            <span class="formula-value">@</span>
+                            <span class="formula-tag">علامة آت</span>
+                        </div>
+                        <span class="formula-symbol">+</span>
+                        <div class="formula-part">
+                            <span class="formula-value">Ucas</span>
+                            <span class="formula-tag">U كبيرة + cas صغيرة</span>
+                        </div>
+                    </div>
+
+                    <div class="password-example">
+                        مثال: رقمك الوظيفي <strong dir="ltr">12345</strong> ⟵ كلمة المرور تصبح: <strong dir="ltr">12345@Ucas</strong>
+                    </div>
+
+                    <div class="case-check">
+                        <span class="case-chip bad">✘ ucas</span>
+                        <span class="case-chip bad">✘ UCAS</span>
+                        <span class="case-chip bad">✘ uCas</span>
+                        <span class="case-chip good">✔ Ucas</span>
+                    </div>
+                </div>
+
+                <!-- صورة توضيحية لتسهيل الفهم -->
+                <img src="login.png" alt="توضيح كتابة كلمة المرور: رقمك الوظيفي ثم @ ثم Ucas" class="login-img" onerror="this.style.display='none'" />
+
+                <p class="credential-note">
+                    <strong>تذكّر دائماً:</strong> حرف <strong>U</strong> في كلمة المرور يجب أن يكون <strong>كبيراً (Capital)</strong>، وباقي الحروف <strong>cas</strong> صغيرة.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= 2. واجهة البرنامج ================= -->
+        <section class="section" id="interface">
+            <div class="section-header">
+                <span class="num">2</span>
+                <h2>أول شيء ستراه: واجهة البرنامج</h2>
+            </div>
+            <p style="color: var(--text-light); margin-bottom: 15px;">
+                بعد الدخول، ستظهر لك شاشة مكوّنة من <strong>3 أجزاء رئيسية</strong>. الصورة أدناه توضّحها بالأرقام (1، 2، 3):
+            </p>
+
+            <!-- صورة واجهة البرنامج داخل.png -->
+            <figure class="inside-figure">
+                <img src="inside.png" alt="واجهة مركز الخدمات الطلابية الرقمي: شريط التنقل، قائمة المحادثات، نافذة المحادثة" class="inside-img"
+                     onerror="this.parentElement.style.display='none'" />
+                <figcaption>الأرقام 1 و2 و3 في الصورة تقابل الأجزاء الموضحة في البطاقات أدناه.</figcaption>
+            </figure>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>
+                        <span class="info-num">1</span>
+                        <i class="fa-solid fa-bars"></i> شريط التنقل
+                    </h4>
+                    <p>في أقصى <strong>اليمين</strong>. تستخدمه للتنقل بين صندوق الوارد، المحادثات، وجهات الاتصال.</p>
+                </div>
+                <div class="info-card">
+                    <h4>
+                        <span class="info-num">2</span>
+                        <i class="fa-solid fa-list"></i> قائمة المحادثات
+                    </h4>
+                    <p>في <strong>الوسط</strong>. تعرض كل محادثات الطلاب. الشارة الحمراء تعني وجود رسائل جديدة غير مقروءة.</p>
+                </div>
+                <div class="info-card">
+                    <h4>
+                        <span class="info-num">3</span>
+                        <i class="fa-solid fa-comments"></i> نافذة المحادثة
+                    </h4>
+                    <p>الجهة <strong>اليسرى</strong>. هنا تقرأ رسائل الطالب، وتكتب ردك، وتتحكم بحالة المحادثة.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 3. فهم قوائم المحادثات ================= -->
+        <section class="section" id="conversations">
+            <div class="section-header">
+                <span class="num">3</span>
+                <h2>فهم قوائم المحادثات: محادثاتي، غير معيّن، الكل</h2>
+            </div>
+            <p style="color: var(--text-light); margin-bottom: 15px;">
+                داخل قائمة المحادثات ستجد ثلاث قوائم رئيسية، وكل واحدة لها وظيفة مختلفة. مهم جداً أن تعرف الفرق بينها. الصورة أدناه توضّحها بالأرقام (1، 2، 3):
+            </p>
+
+            <!-- صورة قوائم المحادثات chats.png -->
+            <figure class="lesson-figure">
+                <img src="chats.png" alt="قوائم المحادثات الثلاث: محادثاتي (1)، غير معيّن (2)، الكل (3)" class="lesson-img"
+                     onerror="this.parentElement.style.display='none'" />
+                <figcaption>الأرقام 1 و2 و3 في الصورة تقابل القوائم الموضحة في البطاقات أدناه.</figcaption>
+            </figure>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h4>
+                        <span class="info-num">1</span>
+                        <i class="fa-solid fa-user-check"></i> محادثاتي
+                    </h4>
+                    <p>هذه هي المحادثات <strong>المسندة إليك أنت فقط</strong> &mdash; أي التي أنت الموظف المسؤول عنها. تابعها أولاً، وحرص على الرد عليها باستمرار.</p>
+                </div>
+                <div class="info-card" style="border-right-color: #f5a623;">
+                    <h4>
+                        <span class="info-num">2</span>
+                        <i class="fa-solid fa-inbox"></i> غير معيّن
+                    </h4>
+                    <p>محادثات <strong>جديدة لم يُسندها أي موظف بعد</strong>. إذا وجدت محادثة هنا، يمكنك أخذها (إسنادها لنفسك) بالرد عليها أو عبر زر "إسناد إليّ" (Assign to me).</p>
+                </div>
+                <div class="info-card" style="border-right-color: #8b5cf6;">
+                    <h4>
+                        <span class="info-num">3</span>
+                        <i class="fa-solid fa-layer-group"></i> الكل
+                    </h4>
+                    <p>تعرض <strong>جميع المحادثات</strong> في النظام، سواء كانت مسندة إليك أو لزميل آخر أو غير معيّنة. استخدمها للمتابعة العامة فقط.</p>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <strong>💡 القاعدة الذهبية:</strong> ابدأ يومك دائماً من <strong>"محادثاتي"</strong>، ثم اطّلع على <strong>"غير معيّن"</strong> لالتقاط أي محادثة جديدة، و<strong>"الكل"</strong> للاطلاع العام عند الحاجة فقط.
+            </div>
+        </section>
+
+        <!-- ================= 4. الرد على الطلاب ================= -->
+        <section class="section" id="reply">
+            <div class="section-header">
+                <span class="num">4</span>
+                <h2>كيف تردّ على الطالب؟</h2>
+            </div>
+
+            <div class="guide-card">
+                <ol class="step-list">
+                    <li data-step="1">من <strong>قائمة المحادثات</strong> في الوسط، اضغط على المحادثة التي تريد الرد عليها.</li>
+                    <li data-step="2">يمكنك الإطلاع على معلومات الطالب وتفاصيل المشكلة بشكل كامل.</li>
+                    <li data-step="3">في <strong>صندوق الرد</strong> الموجود أسفل الشاشة، اكتب ردّك ثم اضغط على زر <strong>إرسال</strong> (Send) أو اضغط <code>Ctrl + Enter</code> من لوحة المفاتيح.</li>
+                </ol>
+            </div>
+
+            <!-- صورة الرد على الطالب reply.png -->
+            <figure class="lesson-figure">
+                <img src="reply.png" alt="خطوات الرد على الطالب: اختيار المحادثة (1)، كتابة الرد (2)، زر الإرسال (3)" class="lesson-img"
+                     onerror="this.parentElement.style.display='none'" />
+                <figcaption>الأرقام 1 و2 و3 في الصورة تقابل الخطوات الموضحة أعلاه.</figcaption>
+            </figure>
+
+            <div class="note-box">
+                <strong>💡 نصيحة:</strong> إذا أردت كتابة سطر جديد داخل الرد نفسه (دون إرساله)، اضغط <code>Enter</code> بدلاً من <code>Ctrl + Enter</code>.
+            </div>
+        </section>
+
+        <!-- ================= 5. حالة المحادثة ================= -->
+        <section class="section" id="status">
+            <div class="section-header">
+                <span class="num">5</span>
+                <h2>ماذا تفعل بعد الانتهاء؟ (تغيير الحالة)</h2>
+            </div>
+            <p style="color: var(--text-light); margin-bottom: 15px;">كل محادثة لها "حالة" تخبر الفريق هل ما زالت تحتاج متابعة أم انتهت:</p>
+
+            <div class="guide-card" style="padding: 18px;">
+                <ul style="list-style: none; padding: 0; margin: 0; line-height: 2.2;">
+                    <li><span class="status-badge status-open">مفتوحة (Open)</span> المحادثة جديدة أو ما زالت تحتاج رداً.</li>
+                    <li><span class="status-badge status-pending">قيد الانتظار (Pending)</span> أنت تنتظر رداً من الطالب.</li>
+                    <li><span class="status-badge status-resolved">تم الحل (Resolved)</span> انتهت الحاجة للمحادثة، وتمت خدمة الطالب.</li>
+                </ul>
+            </div>
+
+            <!-- صورة تغيير الحالة status.png -->
+            <figure class="lesson-figure">
+                <img src="status.png" alt="تغيير حالة المحادثة: مفتوحة، قيد الانتظار، تم الحل" class="lesson-img"
+                     onerror="this.parentElement.style.display='none'" />
+                <figcaption>مكان تغيير حالة المحادثة بعد الانتهاء من خدمة الطالب.</figcaption>
+            </figure>
+
+            <div class="note-box">
+                <strong>⚠️ مهم جداً:</strong> بعد أن ترد على الطالب وتعتبر أن الموضوع انتهى، اضغط على زر <strong>حل (Resolve)</strong> أو غيّر الحالة إلى <strong>تم الحل</strong>.
+            </div>
+        </section>
+
+        <!-- ================= 6. آلية تعيين فريق ================= -->
+        <section class="section" id="assign-team">
+            <div class="section-header">
+                <span class="num">6</span>
+                <h2>آلية تعيين فريق</h2>
+            </div>
+            <div class="guide-card">
+                <p style="font-size: 1.05rem; margin-bottom: 15px; color: var(--text-light);">
+                    عندما تحتاج إلى تحويل المحادثة إلى فريق مختص (مثل فريق القبول والتسجيل أو الدعم الفني)، اتبع الخطوات التالية:
+                </p>
+                <ol class="step-list">
+                    <li data-step="1">من <strong>قائمة المحادثات</strong>، اضغط على المحادثة التي تريد تعيينها لفريق.</li>
+                    <li data-step="2">في نافذة المحادثة، اضغط على زر <strong>تعيين</strong> (Assign) أو <strong>إسناد</strong>.</li>
+                    <li data-step="3">اختر <strong>الفريق المناسب</strong> من القائمة المنسدلة (مثل: فريق التسجيل، فريق الشؤون الأكاديمية، إلخ).</li>
+                    <li data-step="4">اضغط على زر <strong>تأكيد</strong> أو <strong>تعيين</strong> لحفظ الاختيار.</li>
+                </ol>
+            </div>
+
+            <!-- صورة آلية تعيين فريق assign-team.png -->
+            <figure class="lesson-figure">
+                <img src="assign-team.png" alt="آلية تعيين فريق: اختيار الفريق المناسب من القائمة" class="lesson-img"
+                     onerror="this.parentElement.style.display='none'" />
+                <figcaption>اختيار الفريق المختص ثم تعيين المحادثة إليه.</figcaption>
+            </figure>
+
+            <div class="note-box">
+                <strong>💡 ملاحظة:</strong> بعد تعيين المحادثة لفريق، يستطيع أي موظف ضمن ذلك الفريق رؤيتها في قائمة "غير معيّن" أو "محادثات الفريق" حسب إعدادات النظام، ثم استلامها والرد عليها.
+            </div>
+        </section>
+
+        <!-- ================= 7. آلية تعيين موظف محدد ================= -->
+        <section class="section" id="assign-employee">
+            <div class="section-header">
+                <span class="num">7</span>
+                <h2>آلية تعيين موظف محدد</h2>
+            </div>
+            <div class="guide-card">
+                <p style="font-size: 1.05rem; margin-bottom: 15px; color: var(--text-light);">
+                    إذا أردت إسناد المحادثة إلى موظف معين (وليس فريق كامل)، اتبع الخطوات التالية:
+                </p>
+                <ol class="step-list">
+                    <li data-step="1">افتح المحادثة المطلوبة من <strong>قائمة المحادثات</strong>.</li>
+                    <li data-step="2">اضغط على زر <strong>تعيين</strong> (Assign) أو <strong>إسناد</strong>.</li>
+                    <li data-step="3">اختر <strong>موظف محدد</strong> أو ابحث عن اسم الموظف في حقل البحث.</li>
+                    <li data-step="4">حدد الموظف من النتائج، ثم اضغط <strong>تأكيد</strong>.</li>
+                </ol>
+            </div>
+
+            <!-- صورة آلية تعيين موظف محدد assign-agent.png -->
+            <figure class="lesson-figure">
+                <img src="assign-agent.png" alt="آلية تعيين موظف محدد: البحث عن الموظف وتعيينه" class="lesson-img"
+                     onerror="this.parentElement.style.display='none'" />
+                <figcaption>البحث عن الموظف المحدد ثم تعيين المحادثة له.</figcaption>
+            </figure>
+
+            <div class="note-box">
+                <strong>💡 نصيحة:</strong> يمكنك تعيين المحادثة لنفسك مباشرةً بالضغط على زر <strong>إسناد إليّ</strong> (Assign to me) الموجود في نافذة المحادثة. ستظهر المحادثة بعد ذلك في قائمة <strong>"محادثاتي"</strong>.
+            </div>
+        </section>
+
+        <!-- ================= 8. آلية تغيير كلمة المرور ================= -->
+        <section class="section" id="change-password">
+            <div class="section-header">
+                <span class="num">8</span>
+                <h2>آلية تغيير كلمة المرور</h2>
+            </div>
+            <div class="guide-card">
+                <p style="font-size: 1.05rem; margin-bottom: 15px; color: var(--text-light);">
+                    لتغيير كلمة المرور الخاصة بحسابك، اتبع الخطوات التالية:
+                </p>
+                <ol class="step-list">
+                    <li data-step="1">من أعلى الشاشة، اضغط على <strong>صورة ملفك الشخصي</strong> أو أيقونة <strong>الإعدادات</strong>.</li>
+                    <li data-step="2">اختر <strong>إعدادات الحساب</strong> أو <strong>الملف الشخصي</strong>.</li>
+                    <li data-step="3">اذهب إلى قسم <strong>الأمان</strong> أو <strong>كلمة المرور</strong>.</li>
+                    <li data-step="4">أدخل <strong>كلمة المرور الحالية</strong>، ثم <strong>كلمة المرور الجديدة</strong>، ثم <strong>تأكيدها</strong>.</li>
+                    <li data-step="5">اضغط على زر <strong>حفظ التغييرات</strong>.</li>
+                </ol>
+            </div>
+
+            <!-- صورة آلية تغيير كلمة المرور reset-password.png -->
+            <figure class="lesson-figure">
+                <img src="reset-password.png" alt="آلية تغيير كلمة المرور: إدخال كلمة المرور الحالية والجديدة وتأكيدها" class="lesson-img"
+                     onerror="this.parentElement.style.display='none'" />
+                <figcaption>خطوات تغيير كلمة المرور من إعدادات الحساب.</figcaption>
+            </figure>
+
+            <div class="note-box">
+                <strong>⚠️ مهم:</strong> احرص على اختيار كلمة مرور قوية (تحتوي على أحرف كبيرة وصغيرة وأرقام ورموز) ولا تشاركها مع أي شخص. إذا نسيت كلمة المرور الحالية، تواصل مع مسؤول النظام لإعادة تعيينها.
+            </div>
+        </section>
+
+        <!-- ================= 9. الملاحظات الداخلية ================= -->
+        <section class="section" id="notes">
+            <div class="section-header">
+                <span class="num">9</span>
+                <h2>الملاحظة الداخلية (لا يراها الطالب)</h2>
+            </div>
+            <div class="guide-card">
+                <p style="font-size: 1.05rem; margin-bottom: 10px;">
+                    إذا أردت كتابة ملاحظة لفريقك فقط — مثل: <em>"الطالب يطلب استرجاع مبلغ، أحتاج موافقة المدير"</em> — استخدم زر <strong>ملاحظة خاصة (Private Note)</strong> بدلاً من الرد العادي.
+                </p>
+                <p style="font-size: 1rem; color: var(--accent-dark); font-weight: 700;">
+                    <i class="fa-solid fa-eye-slash"></i> هذه الملاحظة تظهر لزملائك فقط، ولا تصل إلى الطالب نهائياً.
+                </p>
+            </div>
+
+            <!-- صورة الملاحظة الداخلية note.png -->
+            <figure class="lesson-figure">
+                <img src="note.png" alt="زر الملاحظة الخاصة (Private Note) التي لا يراها الطالب" class="lesson-img"
+                     onerror="this.parentElement.style.display='none'" />
+                <figcaption>زر الملاحظة الخاصة: تظهر لفريقك فقط ولا تصل إلى الطالب.</figcaption>
+            </figure>
+        </section>
+
+        <!-- ================= 10. تذكيرات سريعة ================= -->
+        <section class="section" id="tips">
+            <div class="section-header">
+                <span class="num">10</span>
+                <h2>تذكيرات سريعة</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-card" style="border-right-color: var(--accent);">
+                    <h4><i class="fa-solid fa-clock"></i> غيّر حالتك</h4>
+                    <p>إذا كنت ذاهباً للاستراحة، غيّر حالتك من "متصل (Online)" إلى "مشغول (Busy)" أو "غير متصل (Offline)".</p>
+                </div>
+                <div class="info-card" style="border-right-color: #ef4444;">
+                    <h4><i class="fa-solid fa-lock"></i> لا تشارك كلمة المرور</h4>
+                    <p>كلمة المرور خاصة بك وحدك. لا تعطها لأي شخص آخر.</p>
+                </div>
+                <div class="info-card" style="border-right-color: #8b5cf6;">
+                    <h4><i class="fa-solid fa-language"></i> لغة الواجهة</h4>
+                    <p>إذا ظهرت الواجهة بالإنجليزية، ابحث في إعدادات ملفك الشخصي عن خيار اللغة (Language) واختر <strong>العربية</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 8. ملخص في 5 خطوات ================= -->
+        <section class="section" id="summary">
+            <div class="section-header">
+                <span class="num">✓</span>
+                <h2>ملخص في 5 خطوات</h2>
+            </div>
+            <div class="guide-card" style="background: linear-gradient(135deg, rgba(0,91,170,0.05), rgba(98,187,70,0.05)); border: 2px solid var(--primary);">
+                <ol class="step-list" style="font-weight: 700;">
+                    <li data-step="1">ادخل بالبريد الوظيفي وكلمة المرور (رقمك + @ + Ucas مع U كبيرة).</li>
+                    <li data-step="2">ابدأ من "محادثاتي"، وتابع "غير معيّن" للمحادثات الجديدة، و"الكل" للاطلاع العام.</li>
+                    <li data-step="3">اكتب ردّك في الصندوق أسفل المحادثة واضغط إرسال أو Ctrl + Enter.</li>
+                    <li data-step="4">غيّر الحالة إلى "تم الحل" بعد انتهاء المحادثة.</li>
+                    <li data-step="5">استخدم "الملاحظة الخاصة" للتواصل الداخلي مع فريقك فقط.</li>
+                </ol>
+            </div>
+        </section>
+
+    </div>
+    <!-- /guide-content -->
+
+    <!-- FOOTER -->
+    <footer class="guide-footer">
+        <p style="font-weight:700;">مركز الخدمات الطلابية الرقمي</p>
+        <p style="font-size:0.95rem;">الكلية الجامعية للعلوم التطبيقية &mdash; UCAS</p>
+        <p class="footer-copy" style="margin-top:6px;">
+            دليل المستخدم المبسط لمركز الخدمات الطلابية الرقمي &bull; © 2026
+        </p>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <a href="#top" class="back-to-top" id="backToTop" aria-label="العودة للأعلى">
+        <i class="fa-solid fa-arrow-up"></i>
+    </a>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => document.getElementById('loader').classList.add('hidden'), 500);
+        });
+
+        // Dark Mode
+        const darkToggle = document.getElementById('darkModeToggle');
+        const body = document.body;
+        darkToggle.addEventListener('click', () => {
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                body.removeAttribute('data-theme');
+                darkToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                darkToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            }
+        });
+
+        // Scroll Progress
+        const progress = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            progress.style.width = ((scrollTop / docHeight) * 100) + '%';
+        });
+
+        // Back to Top
+        const backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backBtn.classList.toggle('visible', window.scrollY > 350);
+        });
+        backBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
