@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="description" content="دليل المستخدم المبسط لمركز الخدمات الطلابية الرقمي - UCAS" />
+    <meta name="author" content="م.محمود الشيخ خليل" />
     <title>دليل استخدام مركز الخدمات الطلابية الرقمي - UCAS</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -119,6 +120,21 @@
             text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); line-height: 1.3;
         }
         .guide-cover .cover-subtitle { font-size: 1.1rem; font-weight: 400; opacity: 0.9; position: relative; z-index: 1; }
+
+        /* ===== شارة الإعداد (فوق) ===== */
+        .guide-cover .cover-prepared {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(98, 187, 70, 0.22);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            padding: 6px 26px; border-radius: 50px;
+            font-size: 0.95rem; font-weight: 800; letter-spacing: 0.5px;
+            margin-bottom: 14px; color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+            position: relative; z-index: 1;
+        }
+        .guide-cover .cover-prepared i { color: var(--accent-light); font-size: 0.95rem; }
+        .guide-cover .cover-prepared strong { font-weight: 900; }
 
         /* Content */
         .guide-content {
@@ -438,6 +454,21 @@
         .guide-footer p { position: relative; z-index: 1; margin: 4px 0; font-size: 1rem; }
         .guide-footer .footer-copy { font-size: 0.9rem; opacity: 0.7; font-weight: 300; }
 
+        /* ===== شارة الإعداد (أسفل) ===== */
+        .guide-footer .footer-prepared {
+            position: relative; z-index: 1;
+            display: inline-flex; align-items: center; gap: 8px;
+            margin: 12px auto 4px;
+            padding: 7px 24px;
+            border-radius: 50px;
+            background: rgba(98, 187, 70, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            font-size: 0.95rem; font-weight: 800; letter-spacing: 0.5px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
+        .guide-footer .footer-prepared i { color: #bff5a8; font-size: 0.9rem; }
+        .guide-footer .footer-prepared strong { font-weight: 900; }
+
         /* Back to top */
         .back-to-top {
             position: fixed; bottom: 28px; left: 28px;
@@ -457,6 +488,8 @@
             .guide-cover { padding: 40px 18px 30px; min-height: 280px; }
             .guide-cover h1 { font-size: 1.6rem; }
             .guide-cover .cover-logo { max-width: 140px; }
+            .guide-cover .cover-prepared { font-size: 0.85rem; padding: 5px 18px; margin-bottom: 12px; }
+            .guide-footer .footer-prepared { font-size: 0.85rem; padding: 6px 18px; }
             .section-header .num { width: 34px; height: 34px; font-size: 0.9rem; }
             .section-header h2 { font-size: 1.3rem; }
             .guide-card { padding: 18px; }
@@ -512,6 +545,12 @@
     <header class="guide-cover" id="top">
         <!-- تأكد من وضع صورة الشعار في نفس المجلد وتسميتها logo.png -->
         <img src="logo.png" alt="شعار مركز الخدمات الطلابية الرقمي" class="cover-logo" onerror="this.style.display='none'" />
+
+        <!-- ✅ الإعداد (فوق) -->
+        <div class="cover-prepared">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>إعداد: <strong>م.محمود الشيخ خليل</strong></span>
+        </div>
 
         <span class="cover-badge">💬 دليل الاستخدام المبسط</span>
         <h1>دليل استخدام مركز الخدمات الطلابية الرقمي</h1>
@@ -948,6 +987,13 @@
     <footer class="guide-footer">
         <p style="font-weight:700;">مركز الخدمات الطلابية الرقمي</p>
         <p style="font-size:0.95rem;">الكلية الجامعية للعلوم التطبيقية &mdash; UCAS</p>
+
+        <!-- ✅ الإعداد (أسفل) -->
+        <p class="footer-prepared">
+            <i class="fa-solid fa-pen-nib"></i>
+            <span>إعداد: <strong>م.محمود الشيخ خليل</strong></span>
+        </p>
+
         <p class="footer-copy" style="margin-top:6px;">
             دليل المستخدم المبسط لمركز الخدمات الطلابية الرقمي &bull; © 2026
         </p>
