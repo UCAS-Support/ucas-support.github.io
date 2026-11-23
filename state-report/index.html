@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقرير التعاون والتشغيل — وحدة الاستقطاب والعناية بالطلبة</title>
+<meta name="description" content="تقرير تعاون وتشغيل موجه للمهندس محمود أبو جادالله، مسؤول وحدة العناية بالطلبة: ما تحقق، الملاحظات الميدانية، والتوصيات.">
+<meta name="theme-color" content="#0b2647">
+<link rel="icon" href="assets/logo-ucas.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#061627;
+  --navy-900:#071b33;
+  --navy-800:#0b2647;
+  --navy-700:#0f3563;
+  --navy-600:#164a80;
+  --teal-700:#0b5f59;
+  --teal-600:#0f766e;
+  --teal-500:#0d9488;
+  --teal-50:#e6f4f2;
+  --gold-600:#a97f2a;
+  --gold-500:#c19a3f;
+  --gold-300:#e8d3a0;
+  --gold-50:#fbf6ea;
+  --paper:#f4f6f9;
+  --surface:#ffffff;
+  --ink:#0b1a33;
+  --muted:#5a6b80;
+  --line:#e2e8f0;
+  --line-strong:#cfd8e3;
+  --danger:#b42318;
+  --danger-bg:#fef3f2;
+  --warn:#b54708;
+  --warn-bg:#fffaeb;
+  --ok:#067647;
+  --ok-bg:#ecfdf3;
+  --shadow-sm:0 1px 2px rgba(11,26,51,.05);
+  --shadow-md:0 10px 30px -12px rgba(11,26,51,.18);
+  --shadow-lg:0 30px 70px -30px rgba(11,26,51,.45);
+  --radius:20px;
+  --radius-sm:12px;
+  --max:1260px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:19.5px}
+body{
+  margin:0;
+  font-family:'Cairo','Segoe UI',Tahoma,'Noto Naskh Arabic',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.88;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+a{color:var(--teal-700);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:800;letter-spacing:-.2px}
+p{margin:0 0 1em}
+ul,ol{margin:0;padding:0}
+:focus-visible{outline:3px solid var(--gold-500);outline-offset:3px;border-radius:6px}
+
+.skip-link{
+  position:fixed;inset-inline-start:16px;top:-80px;z-index:200;
+  background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;
+  transition:top .2s;
+}
+.skip-link:focus{top:12px}
+
+/* ---------- شريط التقدّم ---------- */
+.progress{
+  position:fixed;top:0;inset-inline:0;height:3px;z-index:120;
+  background:transparent;pointer-events:none;
+}
+.progress span{
+  display:block;height:100%;width:0;
+  background:linear-gradient(90deg,var(--gold-500),var(--teal-500));
+}
+
+/* ---------- الشريط العلوي ---------- */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:var(--max);margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;gap:14px;
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0;flex-shrink:0}
+.brand img{width:40px;height:40px;border-radius:9px;object-fit:contain;background:#fff}
+.brand span{
+  font-weight:800;font-size:.94rem;color:var(--navy-800);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.nav{
+  display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;
+  margin-inline-start:auto;padding:2px;
+}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  font-size:.78rem;font-weight:600;color:var(--muted);
+  padding:7px 10px;border-radius:999px;white-space:nowrap;
+  transition:background .18s,color .18s;
+}
+.nav a:hover{background:var(--paper);color:var(--navy-800);text-decoration:none}
+.nav a.active{background:var(--navy-800);color:#fff}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+.menu-toggle{
+  display:none;align-items:center;gap:6px;
+  font-family:inherit;font-size:.82rem;font-weight:700;
+  padding:8px 14px;border-radius:999px;
+  background:var(--paper);color:var(--navy-800);
+  border:1px solid var(--line-strong);cursor:pointer;
+  transition:background .18s;
+}
+.menu-toggle:hover{background:#e7edf5}
+.menu-toggle svg{width:17px;height:17px}
+
+.mobile-drawer{
+  display:none;
+  background:rgba(255,255,255,.98);
+  border-bottom:1px solid var(--line);
+  box-shadow:var(--shadow-md);
+  padding:14px 20px 18px;
+}
+.mobile-drawer.open{display:block}
+.mobile-drawer nav{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));
+  gap:8px;max-width:var(--max);margin:0 auto;
+}
+.mobile-drawer a{
+  font-size:.84rem;font-weight:600;color:var(--navy-800);
+  padding:9px 12px;border-radius:10px;background:var(--paper);
+  border:1px solid var(--line);text-align:center;
+  transition:background .15s,color .15s;
+}
+.mobile-drawer a:hover,.mobile-drawer a.active{
+  background:var(--navy-800);color:#fff;border-color:var(--navy-800);text-decoration:none;
+}
+
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:inherit;font-size:.86rem;font-weight:700;
+  padding:10px 20px;border-radius:999px;border:1px solid transparent;
+  cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{
+  background:var(--navy-800);color:#fff;box-shadow:var(--shadow-md);
+}
+.btn-primary:hover{background:var(--navy-700);text-decoration:none}
+.btn-ghost{
+  background:#fff;color:var(--navy-800);border-color:var(--line-strong);
+}
+.btn-ghost:hover{background:var(--paper);text-decoration:none}
+.btn-gold{
+  background:linear-gradient(135deg,#d8b45e,#b98f2f);color:#241a04;
+  box-shadow:0 12px 30px -14px rgba(193,154,63,.9);
+}
+.topbar .btn{padding:8px 15px;font-size:.8rem}
+
+/* ---------- الغلاف ---------- */
+.cover{
+  position:relative;isolation:isolate;overflow:hidden;
+  min-height:calc(100svh - 64px);
+  display:flex;align-items:center;
+  background:
+    radial-gradient(1100px 600px at 85% -15%, rgba(13,148,136,.38), transparent 62%),
+    radial-gradient(900px 520px at 5% 115%, rgba(193,154,63,.22), transparent 62%),
+    linear-gradient(150deg,#061627 0%,#0b2647 48%,#103a6b 100%);
+  color:#fff;
+  padding:38px 24px 60px;
+}
+.cover::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.045) 0 1px, transparent 1px 30px);
+}
+.cover::after{
+  content:"";position:absolute;z-index:-1;
+  width:680px;height:680px;border-radius:50%;
+  inset-inline-start:-220px;bottom:-320px;
+  border:1px solid rgba(232,211,160,.28);
+  box-shadow:0 0 0 60px rgba(232,211,160,.04),0 0 0 120px rgba(232,211,160,.025);
+  pointer-events:none;
+}
+.cover-in{max-width:var(--max);margin:0 auto;position:relative;width:100%}
+.cover-top{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.16);
+}
+.logos{display:flex;align-items:center;gap:16px}
+.logos img{
+  height:68px;width:auto;border-radius:12px;background:#fff;padding:7px;object-fit:contain;
+}
+.logos img:last-child{height:72px}
+.logos .divider{width:1px;height:46px;background:rgba(255,255,255,.25)}
+.cover-top .institution{
+  font-size:.85rem;color:rgba(255,255,255,.74);text-align:end;line-height:1.7;
+}
+.cover-top .institution strong{display:block;color:#fff;font-size:.96rem;font-weight:700}
+
+.seal{
+  width:116px;height:116px;border-radius:50%;flex-shrink:0;
+  border:1px solid rgba(232,211,160,.55);
+  display:grid;place-content:center;text-align:center;
+  background:radial-gradient(circle at 30% 20%, rgba(255,255,255,.10), transparent 70%);
+}
+.seal span{font-size:1.35rem;font-weight:800;color:var(--gold-300);line-height:1.2}
+.seal small{font-size:.66rem;letter-spacing:.5px;color:rgba(255,255,255,.72)}
+
+.cover-body{padding:48px 0 34px;max-width:980px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.8rem;font-weight:700;letter-spacing:.6px;
+  color:var(--gold-300);
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(232,211,160,.3);
+  padding:8px 16px;border-radius:999px;margin-bottom:24px;
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-500)}
+.cover h1{
+  font-size:clamp(2.3rem,5.2vw,4.15rem);
+  font-weight:900;letter-spacing:-1px;line-height:1.15;margin-bottom:18px;
+}
+.cover h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,#f3e3bb,#c9a24c 60%,#f3e3bb);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cover-sub{
+  font-size:clamp(1.1rem,2.1vw,1.4rem);font-weight:600;
+  color:#dfe9f6;margin-bottom:16px;
+}
+.cover-lead{
+  font-size:1.02rem;color:rgba(255,255,255,.8);max-width:820px;margin-bottom:32px;
+}
+.cover-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px}
+.cover-actions .btn-ghost{
+  background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.28);
+}
+.cover-actions .btn-ghost:hover{background:rgba(255,255,255,.14)}
+
+.cover-meta{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border:1px solid rgba(255,255,255,.16);border-radius:16px;overflow:hidden;
+  background:rgba(255,255,255,.045);
+}
+.meta-item{padding:18px 20px;border-inline-start:1px solid rgba(255,255,255,.12)}
+.meta-item:first-child{border-inline-start:0}
+.meta-item .label{
+  display:block;font-size:.72rem;letter-spacing:.7px;color:var(--gold-300);
+  font-weight:700;margin-bottom:5px;
+}
+.meta-item .value{font-size:.92rem;font-weight:600;color:#fff;line-height:1.65}
+.meta-item .value small{display:block;font-weight:400;font-size:.78rem;color:rgba(255,255,255,.68)}
+
+.cover-scope{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;
+}
+.scope-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;border-radius:999px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+  font-size:.82rem;color:rgba(255,255,255,.88);font-weight:600;
+}
+.scope-pill b{color:var(--gold-300);font-weight:800}
+
+.scroll-hint{
+  margin-top:36px;display:flex;align-items:center;gap:10px;
+  font-size:.8rem;color:rgba(255,255,255,.58);
+}
+.scroll-hint .mouse{
+  width:22px;height:34px;border:1px solid rgba(255,255,255,.4);border-radius:12px;
+  position:relative;flex-shrink:0;
+}
+.scroll-hint .mouse::after{
+  content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);
+  width:3px;height:7px;border-radius:2px;background:rgba(255,255,255,.7);
+  animation:wheel 1.8s infinite;
+}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,10px)}}
+
+/* ---------- الأقسام ---------- */
+.section{padding:82px 0;scroll-margin-top:80px}
+.section:nth-of-type(even){background:linear-gradient(180deg,#fff, #f8fafc)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.section-head{margin-bottom:36px;max-width:880px}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.76rem;font-weight:800;letter-spacing:1.2px;color:var(--teal-700);
+  margin-bottom:12px;
+}
+.kicker .num{
+  display:inline-grid;place-content:center;width:30px;height:30px;border-radius:8px;
+  background:var(--navy-800);color:var(--gold-300);font-size:.74rem;font-weight:800;
+  letter-spacing:0;
+}
+.section-title{font-size:clamp(1.6rem,3vw,2.25rem);color:var(--navy-900);margin-bottom:12px}
+.section-desc{color:var(--muted);font-size:1rem;margin:0;max-width:820px}
+
+.grid{display:grid;gap:20px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;box-shadow:var(--shadow-sm);
+  transition:transform .2s,box-shadow .25s,border-color .2s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+.card h3{font-size:1.08rem;color:var(--navy-800);margin-bottom:9px}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.card .ico{
+  width:48px;height:48px;border-radius:13px;display:grid;place-content:center;
+  background:var(--teal-50);color:var(--teal-700);margin-bottom:16px;
+}
+.card .ico svg{width:24px;height:24px}
+.card .ico.gold{background:var(--gold-50);color:var(--gold-600)}
+.card .ico.navy{background:#eaf0f8;color:var(--navy-700)}
+
+/* أرقام المؤشرات */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:8px 0 30px}
+.kpi{
+  position:relative;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 24px 20px;box-shadow:var(--shadow-sm);
+}
+.kpi::before{
+  content:"";position:absolute;inset-inline:0;top:0;height:3px;
+  background:linear-gradient(90deg,var(--teal-500),var(--gold-500));
+}
+.kpi-num{
+  font-size:clamp(2rem,3.6vw,2.65rem);font-weight:900;line-height:1.1;
+  color:var(--navy-900);display:flex;align-items:baseline;gap:6px;
+}
+.kpi-num .unit{font-size:.88rem;font-weight:600;color:var(--muted)}
+.kpi-num .unit.pct{margin-inline-start:-4px}
+.kpi-label{font-size:.92rem;font-weight:700;color:var(--navy-700);margin-top:8px}
+.kpi-note{font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.6}
+.footnote{
+  font-size:.82rem;color:var(--muted);margin-top:12px;margin-bottom:28px;
+  display:flex;gap:8px;align-items:flex-start;
+}
+.footnote::before{content:"◆";color:var(--gold-500);font-size:.64rem;margin-top:6px}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;box-shadow:var(--shadow-sm);
+}
+.panel h3{
+  font-size:1.05rem;color:var(--navy-800);margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+}
+.panel h3 .dot{width:9px;height:9px;border-radius:50%;background:var(--teal-500);flex-shrink:0}
+.panel h3 .dot.warn{background:var(--warn)}
+.list{list-style:none;display:grid;gap:13px}
+.list li{
+  position:relative;padding-inline-start:32px;font-size:.94rem;color:#33465e;line-height:1.78;
+}
+.list li::before{
+  content:"";position:absolute;inset-inline-start:0;top:5px;
+  width:20px;height:20px;border-radius:6px;
+  background:var(--ok-bg) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23067647' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/13px no-repeat;
+}
+.list.warn li::before{
+  background:var(--warn-bg) url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b54708' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8v5M12 17h.01'/%3E%3C/svg%3E") center/14px no-repeat;
+}
+.list li b{color:var(--navy-900);font-weight:700}
+
+/* فهرس */
+.toc{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 30px;box-shadow:var(--shadow-sm);
+}
+.toc h3{font-size:1rem;color:var(--navy-800);margin-bottom:16px}
+.toc ol{
+  list-style:none;column-count:2;column-gap:32px;
+  counter-reset:toc;
+}
+.toc li{counter-increment:toc;font-size:.92rem;break-inside:avoid}
+.toc a{
+  display:flex;gap:10px;align-items:baseline;color:#33465e;
+  padding:7px 0;border-bottom:1px dashed var(--line);
+}
+.toc a::before{
+  content:counter(toc,decimal-leading-zero);
+  font-size:.74rem;font-weight:800;color:var(--gold-600);letter-spacing:0;
+}
+.toc a:hover{color:var(--teal-700);text-decoration:none}
+
+/* الأهداف */
+.goal{position:relative;overflow:hidden}
+.goal-num{
+  position:absolute;top:12px;inset-inline-end:20px;
+  font-size:2.4rem;font-weight:900;color:#e4ebf4;letter-spacing:-2px;line-height:1;
+}
+.goal .ico{position:relative}
+.principles{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  background:linear-gradient(135deg,var(--navy-900),var(--navy-700));
+  color:#fff;border-radius:var(--radius);padding:8px;margin-top:20px;
+  box-shadow:var(--shadow-md);
+}
+.principle{padding:22px 26px;border-inline-start:1px solid rgba(255,255,255,.14)}
+.principle:first-child{border-inline-start:0}
+.principle b{display:block;font-size:.98rem;color:#fff;margin-bottom:5px}
+.principle span{font-size:.84rem;color:rgba(255,255,255,.76);line-height:1.75}
+
+/* الملاحظات */
+.pains > .pain:last-child:nth-child(odd){grid-column:1/-1}
+
+/* الاقتباس */
+.quote{
+  position:relative;margin:28px 0 0;padding:32px 36px 28px 32px;
+  background:linear-gradient(135deg,#fbfcfd,#f2f6f6);
+  border:1px solid var(--line);border-radius:var(--radius);
+}
+.quote::before{
+  content:"”";position:absolute;inset-inline-start:24px;top:-6px;
+  font-family:'Amiri',serif;font-size:5.2rem;color:var(--gold-300);line-height:1;
+}
+.quote p{
+  font-family:'Amiri',serif;font-size:1.42rem;line-height:1.85;color:var(--navy-900);
+  margin:0;position:relative;
+}
+.quote footer{
+  margin-top:12px;font-size:.82rem;color:var(--muted);
+  font-family:'Cairo',sans-serif;
+}
+
+/* خط الزمن */
+.timeline{position:relative;display:grid;gap:22px;margin-top:8px}
+.timeline::before{
+  content:"";position:absolute;top:8px;bottom:8px;inset-inline-start:30px;
+  width:2px;background:linear-gradient(var(--teal-500),var(--gold-500),var(--line));
+  opacity:.55;
+}
+.tl-item{
+  position:relative;display:grid;grid-template-columns:62px 1fr;gap:22px;align-items:start;
+}
+.tl-dot{
+  width:62px;height:62px;border-radius:50%;display:grid;place-content:center;
+  background:#fff;border:2px solid var(--teal-500);color:var(--navy-800);
+  font-size:.7rem;font-weight:800;text-align:center;line-height:1.25;
+  box-shadow:0 0 0 6px var(--paper);position:relative;z-index:1;
+}
+.tl-item:nth-child(even) .tl-dot{border-color:var(--gold-500)}
+.tl-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 26px;box-shadow:var(--shadow-sm);transition:box-shadow .2s,transform .2s;
+}
+.tl-card:hover{box-shadow:var(--shadow-md);transform:translateX(-2px)}
+.tl-card h3{font-size:1.06rem;color:var(--navy-800);margin-bottom:7px}
+.tl-card p{font-size:.92rem;color:var(--muted);margin-bottom:12px}
+.tl-tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{
+  font-size:.72rem;font-weight:700;padding:4px 11px;border-radius:6px;
+  background:var(--paper);color:var(--navy-700);border:1px solid var(--line);
+}
+.tag.teal{background:var(--teal-50);color:var(--teal-700);border-color:#c9e6e2}
+.tag.gold{background:var(--gold-50);color:var(--gold-600);border-color:#f0e2bd}
+
+/* الملاحظات */
+.pain{position:relative;display:flex;flex-direction:column;gap:11px}
+.pain .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.severity{
+  font-size:.7rem;font-weight:800;letter-spacing:.4px;padding:4px 11px;border-radius:999px;
+  flex-shrink:0;
+}
+.sev-high{background:var(--danger-bg);color:var(--danger)}
+.sev-mid{background:var(--warn-bg);color:var(--warn)}
+.pain h3{font-size:1.04rem;line-height:1.55}
+.pain p{font-size:.9rem;color:var(--muted);margin:0}
+.evidence{
+  margin:2px 0 0;font-size:.84rem;color:#3f5370;line-height:1.72;
+  background:var(--paper);border-inline-start:3px solid var(--gold-500);
+  padding:10px 14px;border-radius:9px;
+}
+.evidence span{display:block;font-size:.72rem;color:var(--muted);margin-top:4px}
+.impact{
+  font-size:.8rem;font-weight:600;color:var(--navy-700);
+  display:flex;gap:7px;align-items:flex-start;margin-top:auto;padding-top:4px;
+}
+.impact::before{content:"↳";color:var(--gold-600);font-weight:800}
+
+/* الجداول */
+.table-wrap{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow-sm);
+}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+thead th{
+  background:var(--navy-800);color:#fff;font-weight:700;font-size:.82rem;
+  text-align:start;padding:14px 18px;white-space:nowrap;
+}
+tbody td{padding:14px 18px;border-top:1px solid var(--line);vertical-align:middle;color:#33465e}
+tbody tr:nth-child(even){background:#fafbfd}
+tbody tr:hover{background:#f3f7f8}
+td strong{color:var(--navy-900)}
+.status{
+  display:inline-block;font-size:.72rem;font-weight:700;padding:4px 11px;border-radius:6px;
+  white-space:nowrap;
+}
+.st-done{background:var(--ok-bg);color:var(--ok)}
+.st-prog{background:var(--warn-bg);color:var(--warn)}
+.st-plan{background:#eef2f8;color:var(--navy-700)}
+
+/* التوصيات */
+.horizon{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:0;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+}
+.horizon-head{
+  padding:22px 26px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#fff,#f8fafc);
+}
+.horizon-head .h-label{
+  font-size:.72rem;font-weight:800;letter-spacing:1px;color:var(--gold-600);
+  margin-bottom:4px;display:block;
+}
+.horizon-head h3{font-size:1.1rem;color:var(--navy-900)}
+.horizon-body{padding:22px 26px 26px;flex:1}
+.horizon-body ol{
+  list-style:none;counter-reset:rec;display:grid;gap:15px;
+}
+.horizon-body li{
+  counter-increment:rec;position:relative;padding-inline-start:34px;
+  font-size:.9rem;line-height:1.72;color:#33465e;
+}
+.horizon-body li::before{
+  content:counter(rec);position:absolute;inset-inline-start:0;top:2px;
+  width:24px;height:24px;border-radius:50%;display:grid;place-content:center;
+  background:var(--teal-50);color:var(--teal-700);font-size:.72rem;font-weight:800;
+}
+.horizon-body li b{color:var(--navy-900)}
+
+/* مؤشرات القياس مع شارات الحالة */
+.kpi-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kpi-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;
+  box-shadow:var(--shadow-sm);position:relative;overflow:hidden;
+}
+.kpi-card::before{
+  content:"";position:absolute;inset-inline:0;top:0;height:3px;background:var(--line-strong);
+}
+.kpi-card.is-alert::before{background:var(--danger)}
+.kpi-card.is-warn::before{background:var(--warn)}
+.kpi-card.is-neutral::before{background:var(--gold-500)}
+.kpi-card-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;
+}
+.kpi-card h4{font-size:.94rem;color:var(--navy-800);font-weight:800;margin:0}
+.kpi-badge{
+  font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;
+}
+.kpi-badge.alert{background:var(--danger-bg);color:var(--danger)}
+.kpi-badge.warn{background:var(--warn-bg);color:var(--warn)}
+.kpi-badge.neutral{background:var(--paper);color:var(--muted)}
+.kpi-card .row{
+  display:flex;justify-content:space-between;gap:10px;font-size:.84rem;
+  padding:7px 0;border-bottom:1px dashed var(--line);
+}
+.kpi-card .row:last-of-type{border-bottom:0}
+.kpi-card .row span{color:var(--muted)}
+.kpi-card .row b{color:var(--navy-900);font-weight:700;text-align:end}
+.kpi-card .row b.target{color:var(--teal-700)}
+.kpi-meter{
+  margin-top:12px;height:6px;border-radius:999px;background:#eef2f6;overflow:hidden;
+}
+.kpi-meter span{display:block;height:100%;border-radius:999px}
+
+/* شريط تحميل تقرير PDF */
+.pdf-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#ffffff 0%,#f0f6f8 100%);
+  border:1px solid var(--line-strong);border-inline-start:4px solid var(--teal-600);
+  border-radius:18px;padding:20px 24px;margin:6px 0 8px;
+  box-shadow:var(--shadow-sm);
+}
+.pdf-banner-info{display:flex;align-items:center;gap:16px}
+.pdf-ico{
+  width:52px;height:52px;border-radius:14px;flex-shrink:0;
+  background:var(--teal-50);color:var(--teal-700);
+  display:grid;place-content:center;
+}
+.pdf-ico svg{width:24px;height:24px}
+.pdf-banner strong{display:block;font-size:.98rem;color:var(--navy-900)}
+.pdf-banner span{font-size:.82rem;color:var(--muted)}
+
+/* المعرض — عرض كامل للصور دون اقتصاص وبحجم كبير وواضح */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:24px;
+  align-items:start;
+}
+.gallery figure{
+  margin:0;
+  position:relative;
+  border-radius:16px;
+  overflow:hidden;
+  cursor:zoom-in;
+  background:var(--surface);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  transition:transform .22s ease,box-shadow .25s ease,border-color .2s ease;
+}
+.gallery figure:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-md);
+  border-color:var(--line-strong);
+}
+.gallery .shot-frame{
+  background:#edf2f7;
+  padding:12px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+.gallery img{
+  width:100%;
+  height:auto;
+  border-radius:10px;
+  box-shadow:0 4px 14px rgba(11,26,51,.10);
+  transition:transform .35s ease;
+}
+.gallery figure:hover img{transform:scale(1.015)}
+.gallery figcaption{
+  padding:14px 18px;
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  color:var(--navy-900);
+  font-size:.86rem;
+  font-weight:700;
+  line-height:1.55;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.gallery .zoom{
+  position:absolute;top:18px;inset-inline-start:18px;z-index:2;
+  width:34px;height:34px;border-radius:10px;display:grid;place-content:center;
+  background:rgba(6,22,39,.72);color:#fff;font-size:1rem;backdrop-filter:blur(4px);
+  transition:background .2s;
+}
+.gallery figure:hover .zoom{background:var(--navy-800)}
+@media (max-width:820px){.gallery{grid-template-columns:1fr}}
+
+.lightbox{
+  position:fixed;inset:0;z-index:200;display:none;
+  background:rgba(4,14,26,.95);backdrop-filter:blur(4px);
+  padding:32px 20px;
+}
+.lightbox.open{display:grid;grid-template-rows:1fr auto;place-items:center}
+.lightbox img{max-width:min(1200px,94vw);max-height:84vh;object-fit:contain;border-radius:12px}
+.lightbox .lb-cap{color:#dfe9f6;font-size:.92rem;text-align:center;margin-top:16px}
+.lightbox .lb-close,.lightbox .lb-nav{
+  position:absolute;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;font-size:1.2rem;
+  display:grid;place-content:center;
+}
+.lightbox .lb-close{top:20px;inset-inline-end:20px}
+.lightbox .lb-nav.prev{inset-inline-start:16px;top:50%;transform:translateY(-50%)}
+.lightbox .lb-nav.next{inset-inline-end:16px;top:50%;transform:translateY(-50%)}
+.lightbox .lb-close:hover,.lightbox .lb-nav:hover{background:rgba(255,255,255,.25)}
+
+/* زر العودة للأعلى */
+.back-top{
+  position:fixed;bottom:24px;inset-inline-end:24px;z-index:90;
+  width:46px;height:46px;border-radius:50%;
+  background:var(--navy-800);color:#fff;border:1px solid rgba(255,255,255,.18);
+  box-shadow:var(--shadow-md);cursor:pointer;
+  display:grid;place-content:center;
+  opacity:0;pointer-events:none;transform:translateY(12px);
+  transition:opacity .25s,transform .25s,background .2s;
+}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+.back-top:hover{background:var(--teal-700)}
+.back-top svg{width:22px;height:22px}
+
+/* الخاتمة */
+.closing{
+  background:
+    radial-gradient(700px 400px at 90% 0%, rgba(13,148,136,.22), transparent 65%),
+    linear-gradient(150deg,var(--navy-900),var(--navy-700));
+  color:#fff;border-radius:24px;padding:46px 48px;box-shadow:var(--shadow-lg);
+}
+.closing h2{font-size:clamp(1.5rem,2.8vw,2rem);margin-bottom:16px;color:#fff}
+.closing p{color:rgba(255,255,255,.82);font-size:.98rem;max-width:820px}
+.sign{
+  display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;
+  margin-top:34px;padding-top:26px;border-top:1px solid rgba(255,255,255,.18);
+}
+.sign div{font-size:.86rem;color:rgba(255,255,255,.74);line-height:1.8}
+.sign strong{display:block;color:#fff;font-size:1rem}
+.sign .date{color:var(--gold-300);font-weight:700}
+
+.site-footer{
+  padding:30px 22px 44px;text-align:center;font-size:.8rem;color:var(--muted);
+  line-height:1.9;
+}
+.site-footer .line{
+  width:64px;height:2px;background:var(--gold-500);margin:0 auto 18px;border-radius:2px;
+}
+
+/* ---------- الحركة ---------- */
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ---------- استجابة ---------- */
+@media (max-width:1180px){
+  .nav{display:none}
+  .topbar-actions{margin-inline-start:auto}
+  .menu-toggle{display:inline-flex}
+  .cover-meta{grid-template-columns:repeat(2,1fr)}
+  .meta-item:nth-child(3){border-inline-start:0}
+  .meta-item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .kpi-cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  html{font-size:16.5px}
+  .section{padding:54px 0}
+  .topbar-in{padding:9px 14px;gap:10px}
+  .brand span{display:none}
+  .cover{padding:24px 16px 46px}
+  .cover-top{flex-wrap:wrap}
+  .seal{display:none}
+  .logos img{height:50px}
+  .logos img:last-child{height:54px}
+  .cover-body{padding:34px 0 26px}
+  .cover-meta{grid-template-columns:1fr}
+  .meta-item{border-inline-start:0!important;border-top:1px solid rgba(255,255,255,.12)}
+  .meta-item:first-child{border-top:0}
+  .kpis{grid-template-columns:1fr}
+  .grid-2,.grid-3,.grid-4,.split,.kpi-cards,.principles{grid-template-columns:1fr}
+  .principle{border-inline-start:0;border-top:1px solid rgba(255,255,255,.14)}
+  .principle:first-child{border-top:0}
+  .toc ol{column-count:1}
+  .tl-item{grid-template-columns:48px 1fr;gap:14px}
+  .tl-dot{width:48px;height:48px;font-size:.64rem}
+  .timeline::before{inset-inline-start:23px}
+  .closing{padding:30px 24px;border-radius:18px}
+  .quote{padding:26px 22px 22px}
+  .quote p{font-size:1.2rem}
+  .pdf-banner{padding:16px}
+  .pdf-banner .btn{width:100%;justify-content:center}
+  .back-top{bottom:16px;inset-inline-end:16px;width:42px;height:42px}
+
+  /* تحويل الجداول لبطاقات مقروءة باستخدام data-label */
+  table{font-size:.86rem}
+  .table-wrap{background:transparent;border:0;box-shadow:none;overflow:visible}
+  .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td{display:block}
+  .table-wrap thead{display:none}
+  .table-wrap tbody tr{
+    border:1px solid var(--line);border-radius:14px;margin:0 0 12px;
+    padding:6px 0;background:#fff;box-shadow:var(--shadow-sm);
+  }
+  .table-wrap tbody tr:nth-child(even){background:#fff}
+  .table-wrap td{
+    padding:9px 14px;border:0;border-bottom:1px dashed var(--line);
+    display:flex;gap:14px;justify-content:space-between;align-items:center;
+    text-align:end;
+  }
+  .table-wrap td:last-child{border-bottom:0}
+  .table-wrap td::before{
+    content:attr(data-label);
+    font-size:.76rem;font-weight:800;color:var(--muted);
+    flex-shrink:0;text-align:start;
+  }
+}
+
+/* ---------- الطباعة ---------- */
+@page{size:A4;margin:14mm 0}
+@media print{
+  :root{--paper:#fff}
+  html{font-size:10.5pt}
+  body{background:#fff;font-size:10.5pt;line-height:1.75}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar,.mobile-drawer,.progress,.cover-actions,.scroll-hint,.lightbox,.gallery .zoom,.no-print,.skip-link,.back-top,.pdf-banner{display:none!important}
+  .cover{background:#0b2647!important;padding:0 12mm 5mm;min-height:265mm;height:auto;display:flex;align-items:center;page-break-after:always}
+  .cover-body{padding:14mm 0 0}
+  .cover h1{font-size:30pt}
+  .cover-lead{font-size:10pt;margin-bottom:7mm}
+  .cover-meta{grid-template-columns:repeat(4,1fr)!important}
+  .meta-item{border-inline-start:1px solid rgba(255,255,255,.12)!important;border-top:0!important}
+  .meta-item:first-child{border-inline-start:0!important}
+  .kpis{grid-template-columns:repeat(4,1fr)!important}
+  .grid-2,.split{grid-template-columns:1fr 1fr!important}
+  .grid-3,.kpi-cards,.principles{grid-template-columns:repeat(3,1fr)!important}
+  .grid-4{grid-template-columns:repeat(2,1fr)!important}
+  .toc ol{column-count:2!important}
+  .tl-item{grid-template-columns:40px 1fr!important}
+  .tl-dot{width:40px;height:40px;font-size:.58rem}
+  .timeline::before{inset-inline-start:19px}
+  .cover::after{display:none}
+  .section{padding:0 12mm 8mm}
+  .section:nth-of-type(even){background:#fff}
+  .wrap{padding:0}
+  .section-head{margin-bottom:6mm;break-inside:avoid;break-after:avoid}
+  .card,.panel,.kpi,.tl-card,.horizon,.table-wrap,.kpi-card,.toc,.gallery figure{box-shadow:none}
+  .card,.panel,.kpi,.tl-card,.horizon,.toc,.pain,.quote,.kpi-card{break-inside:avoid}
+  .panel{padding:20px}
+  .list{gap:9px}
+  tbody td{padding:10px 12px}
+  .table-wrap{break-inside:auto}
+  table{break-inside:auto}
+  thead{display:table-header-group}
+  tr{break-inside:avoid}
+  h2,h3,h4{break-after:avoid}
+  .grid,.kpis,.split,.kpi-cards{gap:4mm}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+  .gallery figure{margin:0;break-inside:avoid}
+  .gallery .shot-frame{padding:4px}
+  .gallery img{width:100%;height:auto;max-height:70mm;object-fit:contain;box-shadow:none}
+  .gallery figcaption{padding:6px 8px;font-size:.65rem;line-height:1.45}
+  .lightbox{display:none!important}
+  .js .reveal{opacity:1!important;transform:none!important}
+  a{color:inherit;text-decoration:none}
+  .page-break{page-break-before:always}
+  #gallery{break-before:page}
+  .site-footer{display:none}
+  .closing{background:#0b2647!important}
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body dir="rtl">
+
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="topbar no-print">
+  <div class="topbar-in">
+    <div class="brand">
+      <img src="assets/logo-ucas.png" alt="شعار الكلية الجامعية للعلوم التطبيقية">
+      <span>تقرير التعاون والتشغيل</span>
+    </div>
+    <nav class="nav" aria-label="محتويات التقرير">
+      <a href="#summary">الملخص</a>
+      <a href="#goals">الأهداف</a>
+      <a href="#context">السياق</a>
+      <a href="#timeline">المسار</a>
+      <a href="#achieved">ما تحقّق</a>
+      <a href="#observations">الملاحظات</a>
+      <a href="#decisions">القرارات</a>
+      <a href="#recommendations">التوصيات</a>
+      <a href="#plan">الخطة</a>
+      <a href="#metrics">القياس</a>
+      <a href="#gallery">اللقطات</a>
+    </nav>
+    <div class="topbar-actions">
+      <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        الأقسام
+      </button>
+      <button class="btn btn-primary" type="button" onclick="window.print()" aria-label="طباعة التقرير أو حفظه بصيغة PDF">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+        طباعة / PDF
+      </button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <nav aria-label="التنقل السريع بين الأقسام">
+      <a href="#summary">الملخص</a>
+      <a href="#goals">الأهداف</a>
+      <a href="#context">السياق</a>
+      <a href="#timeline">المسار</a>
+      <a href="#achieved">ما تحقّق</a>
+      <a href="#observations">الملاحظات</a>
+      <a href="#decisions">القرارات</a>
+      <a href="#recommendations">التوصيات</a>
+      <a href="#plan">الخطة</a>
+      <a href="#metrics">القياس</a>
+      <a href="#gallery">اللقطات</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═══════════ الغلاف ═══════════ -->
+<section class="cover" id="cover">
+  <div class="cover-in">
+    <div class="cover-top">
+      <div class="logos">
+        <img src="assets/logo-ucas.png" alt="شعار الكلية الجامعية للعلوم التطبيقية">
+        <span class="divider" aria-hidden="true"></span>
+        <img src="assets/logo-digital-center.jpg" alt="شعار مركز الخدمات الطلابية الرقمي">
+      </div>
+      <div class="institution">
+        <strong>الكلية الجامعية للعلوم التطبيقية — غزة</strong>
+        وحدة الاستقطاب والعناية بالطلبة · مركز الحاسوب
+      </div>
+      <div class="seal" aria-hidden="true">
+        <span>2026</span>
+        <small>تقرير إداري</small>
+      </div>
+    </div>
+
+    <div class="cover-body">
+      <div class="eyebrow">تقرير تعاون وتشغيل · نسخة إدارية</div>
+      <h1>تقرير <em>التعاون والتشغيل</em></h1>
+      <p class="cover-sub">وحدة الاستقطاب والعناية بالطلبة × مركز الحاسوب</p>
+      <p class="cover-lead">
+        توثيقٌ للمسار والمحطات، وما تحقّق على الأرض، والملاحظات الميدانية خلال الأشهر الثلاثة الأخيرة،
+        والخطوات القادمة — أُعدّ اعتماداً على تجربة التشغيل الفعلية ووثائق المشروع.
+      </p>
+      <div class="cover-actions">
+        <button class="btn btn-gold" type="button" onclick="window.print()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+          طباعة / حفظ PDF
+        </button>
+        <a class="btn btn-ghost" href="#summary">ابدأ القراءة
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M19 12l-7 7-7-7"/></svg>
+        </a>
+      </div>
+
+      <div class="cover-meta">
+        <div class="meta-item">
+          <span class="label">أُعدّ لـ</span>
+          <span class="value">المهندس محمود أبو جادالله<small>مسؤول وحدة العناية بالطلبة</small></span>
+        </div>
+        <div class="meta-item">
+          <span class="label">أُعدّ بواسطة</span>
+          <span class="value">المهندس محمود الشيخ خليل<small>قسم الهندسة — أمن المعلومات السيبراني</small></span>
+        </div>
+        <div class="meta-item">
+          <span class="label">الفترة المُغطّاة</span>
+          <span class="value">24 أغسطس – 22 نوفمبر 2026<small>آخر ثلاثة أشهر من التشغيل</small></span>
+        </div>
+        <div class="meta-item">
+          <span class="label">نطاق التقرير</span>
+          <span class="value">الدعم الطلابي والقنوات<small>آخر ثلاثة أشهر</small></span>
+        </div>
+      </div>
+
+      <div class="cover-scope" aria-label="ملخص نطاق التقرير">
+        <span class="scope-pill"><b>9</b> أقسام مشمولة</span>
+        <span class="scope-pill"><b>4</b> قنوات تواصل</span>
+        <span class="scope-pill"><b>3</b> أشهر تشغيل فعلي</span>
+        <span class="scope-pill"><b>7</b> ملاحظات ميدانية موثّقة</span>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="mouse"></span>
+        مرّر للأسفل لاستعراض التقرير
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 01 الملخص ═══════════ -->
+<section class="section" id="summary">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="num">01</span> الملخص التنفيذي</div>
+      <h2 class="section-title">من رسائل متفرقة إلى مسار واحد قابل للقياس</h2>
+      <p class="section-desc">
+        خلال الأشهر الثلاثة الأخيرة انتقل الدعم الطلابي من محادثات موزّعة بين حسابات وقنوات متعددة
+        إلى مسار واحد: قناة تواصل، بوت توجيه، منصة CRM، لوحة متابعة، وتقارير.
+        يوثّق هذا التقرير ما تم إنجازه، ويعرض بصراحة ما ظهر خلال التشغيل،
+        ويقترح خطوات محددة وقابلة للتنفيذ.
+      </p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi reveal">
+        <div class="kpi-num"><span data-count="435">435</span></div>
+        <div class="kpi-label">تذكرة خلال الفترة</div>
+        <div class="kpi-note">من 24 أغسطس إلى 22 نوفمبر</div>
+      </div>
+      <div class="kpi reveal">
+        <div class="kpi-num"><span data-count="80">80</span></div>
+        <div class="kpi-label">تذكرة مفتوحة الآن</div>
+        <div class="kpi-note">من تذاكر الفترة نفسها</div>
+      </div>
+      <div class="kpi reveal">
+        <div class="kpi-num"><span data-count="71">71</span></div>
+        <div class="kpi-label">تنتظر أول رد</div>
+        <div class="kpi-note">لم يرد عليها أي موظف</div>
+      </div>
+      <div class="kpi reveal">
+        <div class="kpi-num"><span data-count="54">54</span><span class="unit pct">%</span></div>
+        <div class="kpi-label">نسبة الرد</div>
+        <div class="kpi-note">من تذاكر الفترة</div>
+      </div>
+    </div>
+    <p class="footnote">الأرقام من تقرير «إحصائيات الأقسام والموظفين» — آخر 3 أشهر (24 أغسطس – 22 نوفمبر 2026)، الصادر في 22 نوفمبر 2026.</p>
+
+    <div class="split">
+      <div class="panel reveal">
+        <h3><span class="dot"></span> ما تحقّق</h3>
+        <ul class="list">
+          <li><b>مسار واحد للطالب:</b> واتساب رسمي، تليجرام، الموقع، وتطبيق الهاتف.</li>
+          <li><b>بوت يتحقق ويوجّه:</b> يطلب الرقم الجامعي، يحدد العمادة والملف، ويفتح تذكرة.</li>
+          <li><b>منصة CRM مفتوحة المصدر</b> مع لوحة إدارة وتحليلات وتقارير.</li>
+          <li><b>تحويل القضايا بين الفرق</b>، وردود جاهزة، ومتابعة زمن الاستجابة.</li>
+          <li><b>أدلة استخدام</b> للطلبة والموظفين ورؤساء الأقسام والعمادات.</li>
+          <li><b>قياس فعلي:</b> نسبة رد وزمن أول رد وتوزيع التذاكر على تسعة أقسام.</li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3><span class="dot warn"></span> ما يحتاج قراراً</h3>
+        <ul class="list warn">
+          <li><b>الوصول من صفحة الطالب:</b> لا توجد نقطة تقديم قضية في <span dir="ltr">my.ucas.edu.ps</span> حتى الآن.</li>
+          <li><b>واجهة التحقق من بيانات الطالب</b> غير متاحة، ما يعطّل التوجيه الدقيق حسب العمادة.</li>
+          <li><b>ازدواج البوتات والأرقام</b> يشتّت الطالب ويضاعف الجهد التشغيلي.</li>
+          <li><b>تراكم تشغيلي:</b> 53 تذكرة بلا موظف، و71 تذكرة تنتظر أول رد.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="toc reveal" style="margin-top:22px">
+      <h3>محتويات التقرير</h3>
+      <ol>
+        <li><a href="#goals">أهداف التعاون ومبادئه</a></li>
+        <li><a href="#context">سياق التعاون وأهدافه</a></li>
+        <li><a href="#timeline">خط زمني للمحطات</a></li>
+        <li><a href="#achieved">ما تحقّق على الأرض</a></li>
+        <li><a href="#observations">الملاحظات الميدانية</a></li>
+        <li><a href="#decisions">التوافقات والقرارات</a></li>
+        <li><a href="#recommendations">التوصيات على ثلاثة آفاق</a></li>
+        <li><a href="#plan">خطة عمل مقترحة</a></li>
+        <li><a href="#metrics">القياس ومؤشرات التشغيل</a></li>
+        <li><a href="#gallery">معرض اللقطات</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 02 الأهداف ═══════════ -->
+<section class="section" id="goals">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="num">02</span> الأهداف</div>
+      <h2 class="section-title">ما الذي نريد الوصول إليه؟</h2>
+      <p class="section-desc">
+        ستة أهداف تحكم هذا المسار، وثلاثة مبادئ تضبط طريقة العمل.
+        كل بند في هذا التقرير يُقاس بأثره على هذه الأهداف.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card goal reveal">
+        <span class="goal-num" aria-hidden="true">01</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+        <h3>قناة وصول واحدة</h3>
+        <p>أن يصل الطالب إلى الدعم من أي نظام في الكلية — الموقع أو التطبيق أو قناة المراسلة — دون أن يبحث عن الرقم أو المسار الصحيح.</p>
+      </div>
+      <div class="card goal reveal">
+        <span class="goal-num" aria-hidden="true">02</span>
+        <div class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>استجابة أسرع</h3>
+        <p>قياس زمن أول رد وزمن الحل لكل قضية، والعمل على تقليصهما بشكل مستمر بدل الاعتماد على الانطباع.</p>
+      </div>
+      <div class="card goal reveal">
+        <span class="goal-num" aria-hidden="true">03</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></div>
+        <h3>رضا الطالب</h3>
+        <p>أن يجد الطالب من يعبّر عنه ويتابع قضيته حتى الإغلاق، لا مجرد ردّ آلي ينتهي بسؤال آخر.</p>
+      </div>
+      <div class="card goal reveal">
+        <span class="goal-num" aria-hidden="true">04</span>
+        <div class="ico navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></div>
+        <h3>قرار مبني على بيانات</h3>
+        <p>تقارير دورية عن حجم القضايا وتوزيعها على العمادات وأداء الفرق، تصل إلى رئيس الوحدة والإدارة في وقتها.</p>
+      </div>
+      <div class="card goal reveal">
+        <span class="goal-num" aria-hidden="true">05</span>
+        <div class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></div>
+        <h3>تكامل واستدامة</h3>
+        <p>أن تعمل الأنظمة كمنظومة واحدة قابلة للتطوير، وأن تنتقل المعرفة إلى جهة مؤسسية تضمن استمرار الخدمة.</p>
+      </div>
+      <div class="card goal reveal">
+        <span class="goal-num" aria-hidden="true">06</span>
+        <div class="ico navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>خصوصية وضوابط</h3>
+        <p>تحقق واضح من هوية الطالب، وصلاحيات محددة لكل موظف، وحماية لبيانات الطلبة ووسائطهم.</p>
+      </div>
+    </div>
+
+    <div class="principles reveal">
+      <div class="principle"><b>الطالب أولاً</b><span>كل قرار يُقاس بأثره على تجربة الطالب، لا بسهولته على الجهة.</span></div>
+      <div class="principle"><b>القياس قبل الحكم</b><span>لا تحسين بلا رقم يوضح الوضع الحالي ويقارن به الأثر.</span></div>
+      <div class="principle"><b>الاستدامة المؤسسية</b><span>حلول تعيش بعد الأفراد، لا تعتمد على شخص أو جهاز أو مبادرة مؤقتة.</span></div>
+    </div>
+
+    <blockquote class="quote reveal">
+      <p>العناية من أهم أسبابها زيادة الرضى لدى الطلبة… ومن أهم أسباب رضى الطلبة حد يعبّرهم.</p>
+      <footer>وحدة الاستقطاب والعناية بالطلبة</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ═══════════ 03 السياق ═══════════ -->
+<section class="section" id="context">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="num">03</span> السياق</div>
+      <h2 class="section-title">لماذا هذا التعاون؟</h2>
+      <p class="section-desc">
+        لم يكن الهدف بناء برنامج إضافي، بل توحيد ما هو قائم في مسار واحد يخدم الطالب
+        ويُنتج بيانات يمكن الاعتماد عليها في القرار.
+      </p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>تشتّت القنوات</h3>
+        <p>واتساب، تليجرام، ماسنجر، إيميل، والتواصل الوجاهي — بلا سجل موحّد يربط القضية بصاحبها وبحالتها.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></div>
+        <h3>غياب القياس</h3>
+        <p>لا معدلات استجابة ولا رضا، والقرارات تُبنى على الانطباع لا على أرقام قابلة للمقارنة.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+        <h3>تكامل الأنظمة</h3>
+        <p>رؤية مشتركة بأن تكون الأنظمة «ecosystem واحد»، والدعم على بُعد ضغطة زر من أي نظام.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 3v6h6"/></svg></div>
+        <h3>الاستدامة</h3>
+        <p>نقل المعرفة والنظام إلى جهة مؤسسية تضمن استمرار الخدمة وعدم توقفها على شخص أو جهاز.</p>
+      </div>
+    </div>
+
+    <blockquote class="quote reveal">
+      <p>نوصل لمرحلة التواصل مع الدعم الفني بعيد ضغطة زر عن أي مستخدم في أي نظام من نظمنا… ويكون في نفس الـCRM كل الأدوات اللازمة لحل أو إحالة القضية بشكل فوري.</p>
+      <footer>المهندس خضر خضير — 31 أكتوبر 2026</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ═══════════ 04 الخط الزمني ═══════════ -->
+<section class="section" id="timeline">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="num">04</span> المسار</div>
+      <h2 class="section-title">محطات التعاون في ثلاثة أسابيع</h2>
+      <p class="section-desc">سبع محطات أساسية، بترتيب زمني، مع المخرج العملي لكل منها.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot">31<br>أكتوبر</div>
+        <div class="tl-card">
+          <h3>الانطلاق وطلَبٌ عاجل</h3>
+          <p>تأسيس قناة تواصل مشتركة بين الوحدة ومركز الحاسوب، وطلب ربط قنوات واتساب وتليجرام فوراً لإرسال رسائل المتسربين بعد تمديد التسجيل أسبوعاً، مع توقّع ضغط قد يبلغ 30% من الطلبة.</p>
+          <div class="tl-tags"><span class="tag teal">تأسيس الشراكة</span><span class="tag">ربط القنوات</span><span class="tag gold">مهلة قصيرة</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot">01<br>نوفمبر</div>
+        <div class="tl-card">
+          <h3>اعتماد البرنامج رسمياً</h3>
+          <p>إقرار البرنامج في مجلس الكلية، ما منح المشروع غطاءً مؤسسياً ومساراً واضحاً للتنفيذ.</p>
+          <div class="tl-tags"><span class="tag teal">قرار مجلس الكلية</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot">04<br>نوفمبر</div>
+        <div class="tl-card">
+          <h3>حل جزئي لمشكلة الهوية</h3>
+          <p>اعتماد التحقق عبر رقم الجوال المسجّل في النظام عند تعذّر الهوية الرقمية، ومناقشة تطبيق الطالب، وأيقونة الدردشة، وتصور قنوات الطالب الثلاث.</p>
+          <div class="tl-tags"><span class="tag">تحقق بديل</span><span class="tag">تجربة الطالب</span><span class="tag gold">حل مؤقت</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot">12<br>نوفمبر</div>
+        <div class="tl-card">
+          <h3>التوجيه والصلاحيات والبيانات</h3>
+          <p>اتفاق على آلية تحويل القضايا من العناية إلى الدعم الفني، وطلب الوصول إلى لوحة المتابعة، وتحديد ثلاثة مطالب وصول للطالب: رمز QR، وأيقونة في صفحة الطالب، وتطبيق الهاتف.</p>
+          <div class="tl-tags"><span class="tag">شجرة التوجيه</span><span class="tag">لوحة المتابعة</span><span class="tag teal">بيانات لتدريب وكيل ذكي</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot">17<br>نوفمبر</div>
+        <div class="tl-card">
+          <h3>تجربة لوحة الإدارة</h3>
+          <p>تسليم رابط <span dir="ltr">help.ucas.edu.ps/admin</span> وتجربة الدخول والتصفّح، وتثبيت قناة رسمية للمتابعة بين الفريقين.</p>
+          <div class="tl-tags"><span class="tag">تجربة عملية</span><span class="tag teal">وصول للوحة</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot">20<br>نوفمبر</div>
+        <div class="tl-card">
+          <h3>قراءة الأرقام وتحديد المشكلتين</h3>
+          <p>مراجعة أرقام التشغيل ونسب الرد، وتحديد مشكلتين مركزيتين: توحيد المسارات وتسهيلها، وبناء نظام دعم متكامل قابل للتخصيص والربط بالإشعارات. وجرى التوافق على مبدأ تسليم النظام لمركز الحاسوب.</p>
+          <div class="tl-tags"><span class="tag gold">مراجعة أداء</span><span class="tag">مبدأ التسليم</span><span class="tag">متطلبات النظام</span></div>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot">21<br>نوفمبر</div>
+        <div class="tl-card">
+          <h3>خطة الأسبوع القادم</h3>
+          <p>تكليفٌ صريح بتسجيل كل الملاحظات والمشاكل خلال أسبوعين من التشغيل، واقتراح تشكيل لجنة إدارة للدعم الفني من شخصين إلى ثلاثة، وتحديد لقاء مباشر يوم الاثنين 23 نوفمبر بين الساعة الواحدة والثانية.</p>
+          <div class="tl-tags"><span class="tag teal">هذا التقرير</span><span class="tag">لجنة الإدارة</span><span class="tag">لقاء مباشر</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 05 ما تحقّق ═══════════ -->
+<section class="section" id="achieved">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="num">05</span> الإنجاز</div>
+      <h2 class="section-title">ما تحقّق على الأرض</h2>
+      <p class="section-desc">
+        بنية تشغيلية كاملة، جاهزة للاستلام والتوسّع — لا مجرد بوت محادثة.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/></svg></div>
+        <h3>بوابة الدعم</h3>
+        <p>منصة <span dir="ltr">help.ucas.edu.ps</span> تجمع المحادثات والقضايا في مكان واحد، مع لوحة متابعة يومية.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V5M9 4h6"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg></div>
+        <h3>بوت التوجيه</h3>
+        <p>بوت <span dir="ltr">@UCAS_Support_bot</span> يقدّم قوائم واضحة، ويتحقق من الطالب، ويفتح تذكرة، ويتيح متابعتها.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l-4-4 4-4M17 7l4 4-4 4M14 3l-4 18"/></svg></div>
+        <h3>قنوات متعددة</h3>
+        <p>واتساب رسمي، تليجرام، ويب شات داخل الموقع، وتطبيق الطالب — وصول واحد بأشكال متعددة.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="2"/><circle cx="5" cy="20" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="19" cy="20" r="2"/><path d="M12 6v6M5 18v-4h14v4"/></svg></div>
+        <h3>شجرة توجيه متعددة المستويات</h3>
+        <p>مسارات للقبول والتسجيل، والشؤون الأكاديمية، والعمادات، والدعم الفني — قابلة للتعديل من لوحة الإدارة.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 2 5-6"/></svg></div>
+        <h3>لوحة إدارة وتحليلات</h3>
+        <p>مؤشرات فورية: المفتوح والمُغلق، والمحادثات بلا مسؤول، وأعمار التذاكر، والمشاكل الشائعة، وأداء الفرق.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico navy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <h3>أدلة وتدريب</h3>
+        <p>أدلة للطلبة والموظفين ورؤساء الأقسام والعمادات، وتدريب عملي لموظفي القبول والتسجيل والمرشدين.</p>
+      </div>
+    </div>
+
+    <div class="panel reveal" style="margin-top:20px">
+      <h3><span class="dot"></span> التكامل البرمجي الذي يجعل ذلك ممكناً</h3>
+      <ul class="list">
+        <li><b>طبقة وسيطة (Flask)</b> تستقبل رسائل القنوات وترسلها إلى الـCRM، مع تحقق من هوية الطالب ومنع التكرار.</li>
+        <li><b>قواعد توجيه قابلة للتحرير</b> مع سجل نسخ واعتماد، وربط تلقائي بين التذكرة وقسمها وموظفها.</li>
+        <li><b>مزامنة دورية</b> بين التذاكر المفتوحة والمحادثات، وإعادة فتح ما أُغلق بالخطأ.</li>
+        <li><b>ردود جاهزة وتصنيفات</b> وأسئلة متكررة، مع تتبّع القنوات التي يستخدمها كل طالب للرد عبر القناة نفسها.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 06 الملاحظات ═══════════ -->
+<section class="section" id="observations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="num">06</span> الميدان</div>
+      <h2 class="section-title">الملاحظات خلال أول أسبوعين من التشغيل</h2>
+      <p class="section-desc">
+        سبع ملاحظات موثّقة بشواهدها الميدانية، مرتّبة بحسب أثرها على الطالب والموظف.
+        الغرض تشخيصي لا تقييمي.
+      </p>
+    </div>
+
+    <div class="grid grid-2 pains">
+      <div class="card pain reveal">
+        <div class="top"><h3>الهوية الرقمية عقبة لا ممرّ إلزامي</h3><span class="severity sev-high">أثر عالٍ</span></div>
+        <p>التطبيق معقّد لعدد من الطلبة (رموز التحقق المتغيّرة)، وكثيرون لا يملكونه أو لا يستخدمونه؛ فيطلبون واتساب مباشرة.</p>
+        <div class="evidence">«الهوية الرقمية صعبة على عدد كبير من الطلاب… بدهم واتس مباشر.»<span>4 نوفمبر 2026</span></div>
+        <div class="impact">تسرّب القضايا إلى قنوات غير موثّقة، وتأخير في الخدمة.</div>
+      </div>
+
+      <div class="card pain reveal">
+        <div class="top"><h3>لا نقطة تقديم قضية من صفحة الطالب</h3><span class="severity sev-high">أثر عالٍ</span></div>
+        <p>المسار الحالي يمرّ عبر تليجرام وواتساب وتطبيق الهاتف؛ أما <span dir="ltr">my.ucas.edu.ps</span> فلا يعرض زر تقديم قضية.</p>
+        <div class="evidence">«المفروض يظهر في صفحة الطالب my.ucas.edu.ps إمكانية تقديم قضية.»<span>20 نوفمبر 2026</span></div>
+        <div class="impact">أعداد القضايا أقل من الحاجة الفعلية رغم وضوح الطلب.</div>
+      </div>
+
+      <div class="card pain reveal">
+        <div class="top"><h3>بيانات الطالب محتجزة خلف قناة واحدة</h3><span class="severity sev-high">أثر عالٍ</span></div>
+        <p>بيانات الطالب تُجلب فقط عند التواصل من الهوية الرقمية؛ ومن يتواصل من واتساب يبقى مجهول العمادة والتخصص.</p>
+        <div class="evidence">«بيانات الطالب فقط بتيجي لو تواصل معنا من الهوية الرقمية.»<span>4 نوفمبر 2026</span></div>
+        <div class="impact">توجيه خاطئ، وإعادة سؤال الطالب، وعبء إضافي على الموظف.</div>
+      </div>
+
+      <div class="card pain reveal">
+        <div class="top"><h3>غياب واجهة برمجية يترك الوحدة «معزولة»</h3><span class="severity sev-high">أثر عالٍ</span></div>
+        <p>لا توجد واجهة للتحقق من الرقم الجامعي أو جلب بيانات الطالب؛ فلا تعرف الوحدة من أي عمادة وصلت القضية.</p>
+        <div class="evidence">«مشكلتي أنا العزلة… ما عندي API.»<span>20 نوفمبر 2026</span></div>
+        <div class="impact">لا تقارير حسب العمادة، ولا إسناد آلي دقيق، ولا قياس للتغطية.</div>
+      </div>
+
+      <div class="card pain reveal">
+        <div class="top"><h3>ازدواج البوتات والأرقام</h3><span class="severity sev-mid">أثر متوسط</span></div>
+        <p>بوت للاستقطاب وآخر للدعم، ورقم واتساب رسمي؛ الطالب لا يعرف أيّها المقصود، والفريق يصون مسارين.</p>
+        <div class="evidence">«ليش يصير 2 بوت؟» — والتوافق: «المفروض 1… يكون فريق خاص بالطلبة الجدد.»<span>31 أكتوبر 2026</span></div>
+        <div class="impact">تشتيت الطالب، وبيانات مكرّرة، وجهد صيانة مضاعف.</div>
+      </div>
+
+      <div class="card pain reveal">
+        <div class="top"><h3>طلبة خارج التغطية الرقمية</h3><span class="severity sev-mid">أثر متوسط</span></div>
+        <p>طلبة بلا هاتف، أو لم يفتحوا المودل أو الهوية الرقمية، أو منقطعون عن الدراسة؛ القناة الوحيدة المتاحة اتصال هاتفي.</p>
+        <div class="evidence">«بعضهم لأن ما معه جوال… ما بعرف هدول كيف آلية التعامل غير إتصال.»<span>31 أكتوبر 2026</span></div>
+        <div class="impact">فجوة في التغطية، وتحميل إضافي على مركز الاتصال.</div>
+      </div>
+
+      <div class="card pain reveal">
+        <div class="top"><h3>القياس متاح… والمتابعة غائبة</h3><span class="severity sev-mid">أثر متوسط</span></div>
+        <p>71 تذكرة مفتوحة لم يرد عليها أي موظف، و53 تذكرة لم تُسند لأحد، ونسبة الرد 54%، و9 موظفين لم يردوا خلال الفترة.</p>
+        <div class="evidence">«هل بيتسجل عنا معدل سرعة رد فريق الدعم الفني على الطلاب؟»<span>12 نوفمبر 2026</span></div>
+        <div class="impact">الأرقام تكشف الخلل، لكنها لا تتحول بعد إلى إجراء أسبوعي.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 07 القرارات ═══════════ -->
+<section class="section" id="decisions">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="num">07</span> التوافقات</div>
+      <h2 class="section-title">ما اتُّفق عليه، وما بقي معلّقاً</h2>
+      <p class="section-desc">حصرٌ للقرارات والتوافقات الأساسية، مرتّبة بحسب أثرها على تجربة الطالب واستدامة الخدمة — لا بحسب ورودها الزمني — مع حالة كل بند.</p>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">التوافقات والقرارات</caption>
+        <thead>
+          <tr><th style="width:24%">البند</th><th>التفصيل</th><th style="width:16%">الحالة</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="البند"><strong>توحيد المسار والرقم</strong></td>
+            <td data-label="التفصيل">قناة واحدة واضحة للطالب بدل تعدد البوتات والأرقام، مع إبقاء واتساب وتليجرام للطلبة الجدد والخارجيين.</td>
+            <td data-label="الحالة"><span class="status st-prog">متفق مبدئياً</span></td>
+          </tr>
+          <tr>
+            <td data-label="البند"><strong>ثلاث نقاط وصول للطالب</strong></td>
+            <td data-label="التفصيل">رمز QR مطبوع في العمادات، وأيقونة دردشة في صفحة الطالب، وأيقونة في تطبيق الطالب.</td>
+            <td data-label="الحالة"><span class="status st-plan">مطلوب</span></td>
+          </tr>
+          <tr>
+            <td data-label="البند"><strong>اعتماد Chatwoot أساساً</strong></td>
+            <td data-label="التفصيل">منصة مفتوحة المصدر، سريعة التخصيص، وتُحدَّث أمنياً دون إعادة بناء، وتدعم قنوات متعددة وردوداً جاهزة وتوجيهاً تلقائياً.</td>
+            <td data-label="الحالة"><span class="status st-done">منفّذ</span></td>
+          </tr>
+          <tr>
+            <td data-label="البند"><strong>تسليم النظام تدريجياً لمركز الحاسوب</strong></td>
+            <td data-label="التفصيل">موافقة صريحة على أن يستلم مركز الحاسوب النظام لاحقاً، مع ضمان أنه يعمل ولا يُهدر الجهد المبذول.</td>
+            <td data-label="الحالة"><span class="status st-done">متوافق عليه</span></td>
+          </tr>
+          <tr>
+            <td data-label="البند"><strong>فصل قاعدة بيانات الدعم</strong></td>
+            <td data-label="التفصيل">عدم تحميل الوسائط والنصوص على قاعدة Oracle الحالية، والاتجاه إلى قواعد مستقلة لكل خدمة لتفادي عنق الزجاجة.</td>
+            <td data-label="الحالة"><span class="status st-prog">قيد التنفيذ</span></td>
+          </tr>
+          <tr>
+            <td data-label="البند"><strong>وضع التشغيل الموازي</strong></td>
+            <td data-label="التفصيل">تشغيل المنصة بالتوازي مع المسار الحالي لجمع بيانات حقيقية دون تعطيل الخدمة.</td>
+            <td data-label="الحالة"><span class="status st-prog">جارٍ</span></td>
+          </tr>
+          <tr>
+            <td data-label="البند"><strong>لجنة إدارة للدعم الفني</strong></td>
+            <td data-label="التفصيل">تشكيل لجنة من شخصين إلى ثلاثة تتولى الحوكمة والقرار والمتابعة بدل القرارات المتفرقة.</td>
+            <td data-label="الحالة"><span class="status st-plan">مقترح</span></td>
+          </tr>
+          <tr>
+            <td data-label="البند"><strong>تمثيل الوحدة في المتابعة</strong></td>
+            <td data-label="التفصيل">تكليف المهندس خضر خضير بمتابعة ملف الدعم الفني نيابة عن وحدة العناية.</td>
+            <td data-label="الحالة"><span class="status st-done">تم التكليف</span></td>
+          </tr>
+          <tr>
+            <td data-label="البند"><strong>تقرير الملاحظات الميدانية</strong></td>
+            <td data-label="التفصيل">توثيق الملاحظات والمشاكل خلال أسبوعين من التشغيل: سهولة الطالب، سهولة الموظف، مواضع القصور والتحسين.</td>
+            <td data-label="الحالة"><span class="status st-done">هذا التقرير</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 08 التوصيات ═══════════ -->
+<section class="section" id="recommendations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="num">08</span> التوصيات</div>
+      <h2 class="section-title">ثلاثة آفاق للتنفيذ</h2>
+      <p class="section-desc">
+        ترتيبٌ عملي يبدأ بما يرفع الوصول فوراً، ثم يُثبّت الجودة، ثم يبني القدرات.
+      </p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="horizon reveal">
+        <div class="horizon-head">
+          <span class="h-label">الأفق الأول</span>
+          <h3>خلال سبعة أيام</h3>
+        </div>
+        <div class="horizon-body">
+          <ol>
+            <li><b>تثبيت نقطة وصول واحدة:</b> أيقونة «قضيتي» في صفحة الطالب وتطبيق الهاتف، ورمز QR في العمادات.</li>
+            <li><b>لوحة أسبوعية لرئيس الوحدة:</b> نسبة الرد، زمن أول رد، والجداول المنتظرة وأسوأ عشر حالات.</li>
+            <li><b>تصفير التذاكر بلا موظف (53):</b> قواعد إسناد آلية بحسب القسم والملف.</li>
+            <li><b>ردود جاهزة موحّدة</b> للأسئلة المتكررة: التجسير، التسجيل، الجداول، الامتحانات.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="horizon reveal">
+        <div class="horizon-head">
+          <span class="h-label">الأفق الثاني</span>
+          <h3>خلال ثلاثين يوماً</h3>
+        </div>
+        <div class="horizon-body">
+          <ol>
+            <li><b>واجهة تحقق موحّدة:</b> الرقم الجامعي يعيد العمادة والتخصص والمرشد المسؤول.</li>
+            <li><b>دمج البوتات والأرقام</b> في قناة واحدة، وإلغاء المسارات المكرّرة.</li>
+            <li><b>تصنيف موحّد للقضايا</b> ولوحات لكل عمادة مع اتفاقية مستوى خدمة.</li>
+            <li><b>إشعارات فعّالة</b> للموظف والطالب عبر البريد والقناة التي يستخدمها.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="horizon reveal">
+        <div class="horizon-head">
+          <span class="h-label">الأفق الثالث</span>
+          <h3>الفصل القادم</h3>
+        </div>
+        <div class="horizon-body">
+          <ol>
+            <li><b>وكيل ذكي مدرَّب</b> على أسئلة الطلبة الفعلية، بضوابط خصوصية وموافقة مؤسسية.</li>
+            <li><b>قناة داخلية بين الطالب والمدرس والمرشد</b> بإشراف الوحدة.</li>
+            <li><b>قياس رضا الطالب</b> بعد إغلاق كل قضية، وربطه بمؤشرات الأداء.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 09 الخطة ═══════════ -->
+<section class="section" id="plan">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="num">09</span> خطة مقترحة</div>
+      <h2 class="section-title">خطة عمل مقترحة</h2>
+      <p class="section-desc">
+        مسوّدة أولية للنقاش: لكل بند مسؤول ومخرج مقترح. لا يُعتمد أي بند قبل اتفاق الفريقين
+        في لقاء الاثنين 23 نوفمبر 2026، والتواريخ الواردة هنا تقديرية.
+      </p>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr><th style="width:34%">البند</th><th style="width:22%">المسؤول المقترح</th><th style="width:18%">الموعد المقترح</th><th>المخرج</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-label="البند"><strong>تقرير الملاحظات الميدانية</strong></td><td data-label="المسؤول">م. محمود الشيخ خليل</td><td data-label="الموعد">الاثنين 23/11</td><td data-label="المخرج">وثيقة موحّدة للمناقشة</td></tr>
+          <tr><td data-label="البند"><strong>لقاء تنسيقي بين الفريقين</strong></td><td data-label="المسؤول">الوحدة ومركز الحاسوب</td><td data-label="الموعد">الاثنين 1:00–2:00</td><td data-label="المخرج">محضر وقرارات ملزمة</td></tr>
+          <tr><td data-label="البند"><strong>أيقونة «قضيتي» في صفحة الطالب والتطبيق</strong></td><td data-label="المسؤول">مركز الحاسوب</td><td data-label="الموعد">خلال أسبوعين</td><td data-label="المخرج">مسار ظاهر للطالب</td></tr>
+          <tr><td data-label="البند"><strong>رمز QR مطبوع في العمادات</strong></td><td data-label="المسؤول">وحدة العناية</td><td data-label="الموعد">خلال أسبوع</td><td data-label="المخرج">وصول ميداني مباشر</td></tr>
+          <tr><td data-label="البند"><strong>توحيد البوت والرقم</strong></td><td data-label="المسؤول">مركز الحاسوب</td><td data-label="الموعد">خلال شهر</td><td data-label="المخرج">قناة واحدة بلا ازدواج</td></tr>
+          <tr><td data-label="البند"><strong>واجهة التحقق من بيانات الطالب</strong></td><td data-label="المسؤول">مركز الحاسوب</td><td data-label="الموعد">خلال شهر</td><td data-label="المخرج">توجيه آلي دقيق</td></tr>
+          <tr><td data-label="البند"><strong>لجنة إدارة الدعم الفني</strong></td><td data-label="المسؤول">الإدارة العليا</td><td data-label="الموعد">بداية الفصل</td><td data-label="المخرج">حوكمة ومتابعة دورية</td></tr>
+          <tr><td data-label="البند"><strong>إغلاق التذاكر غير المسندة</strong></td><td data-label="المسؤول">وحدة العناية</td><td data-label="الموعد">أسبوعياً</td><td data-label="المخرج">53 ← صفر</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">جميع البنود والتواريخ مقترحة للنقاش، وتُثبَّت بعد الاتفاق وتُحدَّث في النسخة التالية.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 10 المؤشرات ═══════════ -->
+<section class="section" id="metrics">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="num">10</span> القياس</div>
+      <h2 class="section-title">القياس: مؤشرات التشغيل</h2>
+      <p class="section-desc">
+        ستة مؤشرات تشغيلية خلال آخر ثلاثة أشهر — جميعها من تقرير
+        «إحصائيات الأقسام والموظفين» الصادر في 22 نوفمبر 2026. القيم المستهدفة مقترحة للنقاش، لا ملزمة.
+      </p>
+    </div>
+
+    <div class="kpi-cards">
+      <div class="kpi-card is-warn reveal">
+        <div class="kpi-card-top">
+          <h4>نسبة الرد</h4>
+          <span class="kpi-badge warn">دون المستهدف</span>
+        </div>
+        <div class="row"><span>الوضع الحالي</span><b>54%</b></div>
+        <div class="row"><span>المستهدف</span><b class="target">85% فأكثر</b></div>
+        <div class="kpi-meter" aria-hidden="true"><span style="width:64%;background:var(--warn)"></span></div>
+      </div>
+
+      <div class="kpi-card is-alert reveal">
+        <div class="kpi-card-top">
+          <h4>تذاكر بلا رد</h4>
+          <span class="kpi-badge alert">يحتاج معالجة</span>
+        </div>
+        <div class="row"><span>الوضع الحالي</span><b>71 تذكرة</b></div>
+        <div class="row"><span>المستهدف</span><b class="target">صفر</b></div>
+        <div class="kpi-meter" aria-hidden="true"><span style="width:82%;background:var(--danger)"></span></div>
+      </div>
+
+      <div class="kpi-card is-alert reveal">
+        <div class="kpi-card-top">
+          <h4>تذاكر بلا موظف</h4>
+          <span class="kpi-badge alert">اختناق إسناد</span>
+        </div>
+        <div class="row"><span>الوضع الحالي</span><b>53 تذكرة</b></div>
+        <div class="row"><span>المستهدف</span><b class="target">صفر</b></div>
+        <div class="kpi-meter" aria-hidden="true"><span style="width:70%;background:var(--danger)"></span></div>
+      </div>
+
+      <div class="kpi-card is-alert reveal">
+        <div class="kpi-card-top">
+          <h4>تفاوت زمن أول رد</h4>
+          <span class="kpi-badge alert">تفاوت عالٍ</span>
+        </div>
+        <div class="row"><span>الوضع الحالي</span><b>1.2 – 137.8 ساعة</b></div>
+        <div class="row"><span>المستهدف</span><b class="target">أقل من 24 ساعة</b></div>
+        <div class="kpi-meter" aria-hidden="true"><span style="width:88%;background:var(--danger)"></span></div>
+      </div>
+
+      <div class="kpi-card is-warn reveal">
+        <div class="kpi-card-top">
+          <h4>موظفون لم يردوا</h4>
+          <span class="kpi-badge warn">متابعة مطلوبة</span>
+        </div>
+        <div class="row"><span>الوضع الحالي</span><b>9 موظفين</b></div>
+        <div class="row"><span>المستهدف</span><b class="target">صفر</b></div>
+        <div class="kpi-meter" aria-hidden="true"><span style="width:60%;background:var(--warn)"></span></div>
+      </div>
+
+      <div class="kpi-card is-neutral reveal">
+        <div class="kpi-card-top">
+          <h4>رضا الطالب بعد الإغلاق</h4>
+          <span class="kpi-badge neutral">غير مفعّل</span>
+        </div>
+        <div class="row"><span>الوضع الحالي</span><b>لا يُقاس</b></div>
+        <div class="row"><span>المستهدف</span><b class="target">85% فأكثر</b></div>
+        <div class="kpi-meter" aria-hidden="true"><span style="width:12%;background:var(--gold-500)"></span></div>
+      </div>
+    </div>
+
+    <p class="footnote">القيم الحالية من تقرير «إحصائيات الأقسام والموظفين» — آخر 3 أشهر (24 أغسطس – 22 نوفمبر 2026). المؤشرات المستهدفة مقترحة للاتفاق عليها في لجنة إدارة الدعم الفني.</p>
+
+    <div class="pdf-banner reveal no-print">
+      <div class="pdf-banner-info">
+        <div class="pdf-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+        </div>
+        <div>
+          <strong>تقرير الإحصائيات الكامل — آخر 3 أشهر (PDF)</strong>
+          <span>إحصائيات الأقسام والموظفين التفصيلية للفترة 24 أغسطس – 22 نوفمبر 2026</span>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="assets/stats-90days.pdf" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14L21 3"/></svg>
+        فتح التقرير الكامل
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 11 المعرض ═══════════ -->
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker"><span class="num">11</span> اللقطات</div>
+      <h2 class="section-title">من داخل المنصة والميدان</h2>
+      <p class="section-desc">
+        لقطات توثيقية من مراحل التشغيل توضّح القنوات والواجهات ولوحات المتابعة.
+        اضغط على أي لقطة لعرضها بالحجم الكامل. الأرقام المعتمدة هي الواردة في قسم القياس،
+        ولا تتضمن اللقطات بيانات شخصية للطلبة.
+      </p>
+    </div>
+
+    <div class="gallery" id="galleryGrid">
+      <figure data-caption="لوحة متابعة التذاكر — لقطة توثيقية من مرحلة سابقة من التشغيل.">
+        <div class="shot-frame">
+          <span class="zoom" aria-hidden="true">⤢</span>
+          <img src="assets/ticket-board.jpg" alt="لوحة متابعة التذاكر في المنصة" loading="lazy">
+        </div>
+        <figcaption>لوحة متابعة التذاكر — لقطة توثيقية</figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot-frame">
+          <span class="zoom" aria-hidden="true">⤢</span>
+          <img src="assets/admin-home.jpg" alt="الصفحة الرئيسية للوحة إدارة الدعم" loading="lazy">
+        </div>
+        <figcaption>لوحة الإدارة: المفتوح والمسند وزمن الحل</figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot-frame">
+          <span class="zoom" aria-hidden="true">⤢</span>
+          <img src="assets/routing-tree.jpg" alt="شجرة التوجيه في لوحة الإدارة" loading="lazy">
+        </div>
+        <figcaption>شجرة التوجيه متعددة المستويات</figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot-frame">
+          <span class="zoom" aria-hidden="true">⤢</span>
+          <img src="assets/bot-welcome.jpg" alt="شاشة الترحيب في بوت الدعم" loading="lazy">
+        </div>
+        <figcaption>بوت مركز الخدمات الطلابية — الترحيب</figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot-frame">
+          <span class="zoom" aria-hidden="true">⤢</span>
+          <img src="assets/bot-menu.jpg" alt="قائمة خيارات بوت الدعم" loading="lazy">
+        </div>
+        <figcaption>قوائم البوت وخطوات التحقق</figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot-frame">
+          <span class="zoom" aria-hidden="true">⤢</span>
+          <img src="assets/whatsapp-support.jpg" alt="الملف الرسمي لقناة الدعم على واتساب" loading="lazy">
+        </div>
+        <figcaption>القناة الرسمية على واتساب</figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot-frame">
+          <span class="zoom" aria-hidden="true">⤢</span>
+          <img src="assets/web-widget.jpg" alt="أيقونة الدردشة على موقع الكلية" loading="lazy">
+        </div>
+        <figcaption>الدردشة داخل الموقع</figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot-frame">
+          <span class="zoom" aria-hidden="true">⤢</span>
+          <img src="assets/analytics-14days.jpg" alt="مخطط المحادثات النشطة خلال 14 يوماً" loading="lazy">
+        </div>
+        <figcaption>نشاط المحادثات خلال 14 يوماً</figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot-frame">
+          <span class="zoom" aria-hidden="true">⤢</span>
+          <img src="assets/stats-departments.jpg" alt="إحصائيات توزيع الحالات حسب القسم" loading="lazy">
+        </div>
+        <figcaption>توزيع الحالات حسب القسم</figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot-frame">
+          <span class="zoom" aria-hidden="true">⤢</span>
+          <img src="assets/dashboard-logs.jpg" alt="لوحة سجلات التذاكر والتوزيع" loading="lazy">
+        </div>
+        <figcaption>سجلات التشغيل اليومية</figcaption>
+      </figure>
+
+      <figure>
+        <div class="shot-frame">
+          <span class="zoom" aria-hidden="true">⤢</span>
+          <img src="assets/iucas-home.jpg" alt="الصفحة الرئيسية لتطبيق الطالب" loading="lazy">
+        </div>
+        <figcaption>تطبيق الطالب — الواجهة الرئيسية</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ الخاتمة ═══════════ -->
+<section class="section" id="closing" style="padding-top:20px">
+  <div class="wrap">
+    <div class="closing reveal">
+      <h2>خاتمة</h2>
+      <p>
+        ما تحقّق خلال ثلاثة أشهر لم يكن بناء نظام فحسب، بل مساراً واحداً يعبّر فيه الطالب
+        عن حاجته، وتصل قضيته إلى الشخص المناسب في الوقت المناسب: وحدة تعرف الطالب واحتياجه،
+        ومنصة تعرف كيف تُوجَّه القضية وتُتابَع حتى الإغلاق. الأرقام الأولى واضحة، والملاحظات
+        محددة، والقرارات المطلوبة معروفة. المتبقّي هو تثبيت الوصول، وتوحيد القناة، وتحويل
+        القياس إلى عادة شهرية.
+      </p>
+      <p style="margin-bottom:0">
+        أُثمّن عالياً حضوركم الميداني وحرصكم على أن يصل صوت الطالب، وأضع هذا التقرير أساساً
+        للنقاش في لقاء الاثنين، لا حكماً نهائياً على التجربة.
+      </p>
+      <div class="sign">
+        <div>
+          <strong>المهندس محمود الشيخ خليل</strong>
+          قسم الهندسة — أمن المعلومات السيبراني<br>
+          الكلية الجامعية للعلوم التطبيقية — غزة
+        </div>
+        <div class="date">22 نوفمبر 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="line" aria-hidden="true"></div>
+  وثيقة إدارية للاستخدام الداخلي — أُعدّت لمتابعة تشغيل الدعم الطلابي.<br>
+  لا تتضمن هذه الوثيقة بيانات شخصية للطلبة أو أي بيانات دخول.
+</footer>
+
+<button class="back-top no-print" id="backTop" type="button" aria-label="العودة إلى الأعلى">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض اللقطة" hidden>
+  <button class="lb-close" type="button" aria-label="إغلاق">✕</button>
+  <button class="lb-nav prev" type="button" aria-label="السابق">‹</button>
+  <img src="" alt="" aria-hidden="true">
+  <div class="lb-cap"></div>
+  <button class="lb-nav next" type="button" aria-label="التالي">›</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* شريط التقدّم وزر العودة للأعلى */
+  var bar = document.getElementById('progressBar');
+  var backTop = document.getElementById('backTop');
+  var ticking = false;
+  function updateScrollUI() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    if (backTop) {
+      backTop.classList.toggle('show', window.scrollY > 520);
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { window.requestAnimationFrame(updateScrollUI); ticking = true; }
+  }, { passive: true });
+  updateScrollUI();
+
+  if (backTop) {
+    backTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* قائمة الجوال والتابلت */
+  var menuToggle = document.getElementById('menuToggle');
+  var mobileDrawer = document.getElementById('mobileDrawer');
+  function closeDrawer() {
+    if (!mobileDrawer) { return; }
+    mobileDrawer.classList.remove('open');
+    mobileDrawer.hidden = true;
+    menuToggle.setAttribute('aria-expanded', 'false');
+  }
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', function () {
+      var isOpen = mobileDrawer.classList.contains('open');
+      if (isOpen) {
+        closeDrawer();
+      } else {
+        mobileDrawer.hidden = false;
+        mobileDrawer.classList.add('open');
+        menuToggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+    mobileDrawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+        closeDrawer();
+        menuToggle.focus();
+      }
+    });
+  }
+
+  /* الظهور التدريجي */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* عدّادات الأرقام */
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute('data-count'));
+    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    if (isNaN(target)) { return; }
+    if (reduceMotion) { el.textContent = target.toFixed(decimals); return; }
+    var start = performance.now();
+    var duration = 1100;
+    function step(now) {
+      var p = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if (p < 1) { requestAnimationFrame(step); }
+      else { el.textContent = target.toFixed(decimals); }
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var countObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          countObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { countObserver.observe(el); });
+  }
+
+  /* تفعيل رابط القسم الحالي في شريط التنقل وقائمة الجوال */
+  var allNavLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a, .mobile-drawer a'));
+  var uniqueHrefs = [];
+  allNavLinks.forEach(function (link) {
+    var href = link.getAttribute('href');
+    if (uniqueHrefs.indexOf(href) === -1) { uniqueHrefs.push(href); }
+  });
+  var sections = uniqueHrefs.map(function (href) {
+    return document.querySelector(href);
+  }).filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        allNavLinks.forEach(function (l) {
+          l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(function (s) { navObserver.observe(s); });
+  }
+
+  /* عارض اللقطات */
+  var figures = Array.prototype.slice.call(document.querySelectorAll('#galleryGrid figure'));
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = lightbox.querySelector('img');
+  var lbCap = lightbox.querySelector('.lb-cap');
+  var current = 0;
+
+  function show(index) {
+    current = (index + figures.length) % figures.length;
+    var fig = figures[current];
+    var img = fig.querySelector('img');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = fig.getAttribute('data-caption') || img.alt;
+    lightbox.hidden = false;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lightbox.querySelector('.lb-close').focus();
+  }
+  function hide() {
+    lightbox.classList.remove('open');
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  figures.forEach(function (fig, i) {
+    fig.setAttribute('tabindex', '0');
+    fig.setAttribute('role', 'button');
+    fig.setAttribute('aria-label', 'عرض اللقطة: ' + (fig.querySelector('figcaption').textContent || ''));
+    fig.addEventListener('click', function () { show(i); });
+    fig.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); }
+    });
+  });
+
+  lightbox.querySelector('.lb-close').addEventListener('click', hide);
+  lightbox.querySelector('.lb-nav.prev').addEventListener('click', function () { show(current - 1); });
+  lightbox.querySelector('.lb-nav.next').addEventListener('click', function () { show(current + 1); });
+  lightbox.addEventListener('click', function (e) { if (e.target === lightbox) { hide(); } });
+  document.addEventListener('keydown', function (e) {
+    if (lightbox.hidden) { return; }
+    if (e.key === 'Escape') { hide(); }
+    if (e.key === 'ArrowLeft') { show(current + 1); }
+    if (e.key === 'ArrowRight') { show(current - 1); }
+  });
+})();
+</script>
+</body>
+</html>
