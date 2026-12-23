@@ -4,15 +4,28 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="بوابة أدلة مركز الخدمات الطلابية الرقمي - UCAS: دليل الموظفين ودليل الطلبة" />
-    <meta name="author" content="م. محمود الشيخ خليل" />
+    <meta name="description" content="بوابة أدلة مركز الخدمات الطلابية الرقمي - UCAS: دليل الموظفين ودليل الطلبة ودليل لوحة الإدارة" />
     <meta name="theme-color" content="#005baa" />
     <title>بوابة الأدلة - مركز الخدمات الطلابية الرقمي - UCAS</title>
-    <link rel="icon" href="logo.png" type="image/png" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23005baa'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='17'%20fill='none'%20stroke='%2362bb46'%20stroke-width='5'/%3E%3C/svg%3E" />
+
+    <script>
+        try {
+            if (localStorage.getItem('guide-theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) {}
+    </script>
+
+    <noscript>
+        <style>
+            .loader-container, .dark-mode-toggle { display: none !important; }
+        </style>
+    </noscript>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <style>
@@ -27,13 +40,15 @@
             --card-bg: rgba(255, 255, 255, 0.88);
             --text: #1a1a2e;
             --text-light: #4a5265;
-            --text-muted: #5c6578;
+            --text-muted: #5b6478;
             --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
             --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.14);
             --radius: 18px;
             --radius-sm: 12px;
             --transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
             --border-color: rgba(0, 91, 170, 0.12);
+            --primary-text: #005baa;
+            --accent-text: #2f6b2f;
         }
 
         [data-theme="dark"] {
@@ -45,29 +60,12 @@
             --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
             --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.7);
             --border-color: rgba(255, 255, 255, 0.08);
+            --primary-text: #7cbcff;
+            --accent-text: #7bd45e;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        img { max-width: 100%; height: auto; }
-
-        /* وصولية: رابط تجاوز إلى المحتوى */
-        .skip-link {
-            position: fixed; top: -70px; right: 16px; z-index: 100000;
-            background: var(--primary-dark); color: #fff; padding: 10px 20px;
-            border-radius: 0 0 10px 10px; font-weight: 700; text-decoration: none;
-            transition: top 0.2s ease;
-        }
-        .skip-link:focus { top: 0; }
-
-        /* وصولية: حدود تركيز واضحة */
-        a:focus-visible, button:focus-visible {
-            outline: 3px solid var(--accent-dark);
-            outline-offset: 3px;
-            border-radius: 6px;
-        }
-        [data-theme="dark"] a:focus-visible,
-        [data-theme="dark"] button:focus-visible { outline-color: var(--accent-light); }
 
         body {
             font-family: 'Cairo', sans-serif;
@@ -91,7 +89,7 @@
         .loader-container.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
         .loader-container .loader-content { text-align: center; color: #fff; }
         .loader-container .loader-icon { font-size: 60px; animation: pulseLoader 1.6s infinite; }
-        .loader-container .loader-text { font-size: 1.3rem; font-weight: 700; margin-top: 16px; }
+        .loader-container .loader-text { font-size: 1.3rem; font-weight: 700; margin-top: 16px; letter-spacing: 1px; }
         @keyframes pulseLoader { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.15); opacity: 0.7; } }
 
         /* Progress */
@@ -117,7 +115,7 @@
         .guide-cover {
             background: linear-gradient(145deg, var(--primary) 0%, var(--primary-dark) 70%, var(--primary-light) 100%);
             color: #fff; padding: 60px 30px 50px; text-align: center;
-            position: relative; overflow: hidden; min-height: 340px;
+            position: relative; overflow: hidden; min-height: 350px;
             display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1;
         }
         .guide-cover::before {
@@ -137,7 +135,7 @@
         .guide-cover .cover-badge {
             background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px); padding: 6px 28px; border-radius: 50px;
-            font-size: 0.95rem; font-weight: 700; margin-bottom: 15px;
+            font-size: 0.95rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 15px;
             border: 1px solid rgba(255, 255, 255, 0.2); display: inline-block;
             position: relative; z-index: 1;
         }
@@ -145,31 +143,16 @@
             font-size: 2.2rem; font-weight: 900; margin-bottom: 8px; position: relative; z-index: 1;
             text-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); line-height: 1.3;
         }
-        .guide-cover .cover-subtitle { font-size: 1.1rem; font-weight: 400; opacity: 0.92; position: relative; z-index: 1; }
-
-        /* شارة الإعداد (فوق) */
-        .guide-cover .cover-prepared {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(98, 187, 70, 0.22);
-            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-            padding: 6px 26px; border-radius: 50px;
-            font-size: 0.95rem; font-weight: 800;
-            margin-bottom: 14px; color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-            position: relative; z-index: 1;
-        }
-        .guide-cover .cover-prepared i { color: var(--accent-light); font-size: 0.95rem; }
-        .guide-cover .cover-prepared strong { font-weight: 900; }
+        .guide-cover .cover-subtitle { font-size: 1.1rem; font-weight: 400; opacity: 0.9; position: relative; z-index: 1; }
 
         /* Content */
         .guide-content {
-            flex: 1; max-width: 1000px; margin: 0 auto;
-            padding: 40px 24px 60px; width: 100%; position: relative; z-index: 1;
+            flex: 1; max-width: 960px; margin: 0 auto;
+            padding: 40px 24px 96px; width: 100%; position: relative; z-index: 1;
         }
 
         /* Sections */
-        .section { margin-bottom: 42px; }
+        .section { margin-bottom: 45px; }
         .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
         .section-header .num {
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
@@ -179,7 +162,7 @@
             box-shadow: 0 4px 12px rgba(0, 91, 170, 0.25);
         }
         .section-header h2 {
-            font-size: 1.6rem; font-weight: 800; color: var(--primary);
+            font-size: 1.6rem; font-weight: 800; color: var(--primary-text);
             border-bottom: 4px solid var(--accent); padding-bottom: 4px;
             display: inline-block; margin: 0;
         }
@@ -200,7 +183,7 @@
             font-size: 24px; box-shadow: 0 4px 12px rgba(0, 91, 170, 0.3);
         }
         .intro-banner .intro-body { flex: 1; min-width: 0; }
-        .intro-banner h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 8px; }
+        .intro-banner h2 { color: var(--primary-text); font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
         .intro-banner p { color: var(--text-light); font-size: 1rem; margin: 0; }
         [data-theme="dark"] .intro-banner { background: linear-gradient(135deg, rgba(0, 91, 170, 0.12), rgba(98, 187, 70, 0.1)); }
 
@@ -257,26 +240,24 @@
         .route-card:hover .route-icon { transform: rotate(-6deg) scale(1.06); }
 
         .route-badge {
-            font-size: 0.8rem; font-weight: 800;
+            font-size: 0.8rem; font-weight: 800; letter-spacing: 0.5px;
             padding: 5px 16px; border-radius: 50px;
-            color: var(--primary); background: rgba(0, 91, 170, 0.10);
+            color: var(--primary-text); background: rgba(0, 91, 170, 0.10);
             border: 1px solid rgba(0, 91, 170, 0.22);
             white-space: nowrap;
         }
         .route-card--student .route-badge {
-            color: var(--accent-dark); background: rgba(98, 187, 70, 0.12);
+            color: var(--accent-text); background: rgba(98, 187, 70, 0.12);
             border-color: rgba(98, 187, 70, 0.35);
         }
-        [data-theme="dark"] .route-badge { color: var(--accent-light); background: rgba(0, 91, 170, 0.20); border-color: rgba(255,255,255,0.15); }
-        [data-theme="dark"] .route-card--student .route-badge { color: var(--accent-light); background: rgba(98, 187, 70, 0.18); }
+        [data-theme="dark"] .route-badge { background: rgba(0, 91, 170, 0.20); border-color: rgba(255,255,255,0.15); }
+        [data-theme="dark"] .route-card--student .route-badge { background: rgba(98, 187, 70, 0.18); }
 
-        .route-card h2 {
-            font-size: 1.5rem; font-weight: 900; color: var(--primary);
+        .route-card h3 {
+            font-size: 1.5rem; font-weight: 900; color: var(--primary-text);
             margin-bottom: 8px; line-height: 1.4;
         }
-        [data-theme="dark"] .route-card h2 { color: var(--accent-light); }
-        .route-card--student h2 { color: var(--accent-dark); }
-        [data-theme="dark"] .route-card--student h2 { color: var(--accent-light); }
+        .route-card--student h3 { color: var(--accent-text); }
 
         .route-desc {
             font-size: 0.98rem; color: var(--text-light);
@@ -324,6 +305,12 @@
         }
         .route-card--student .route-btn:hover { box-shadow: 0 12px 30px rgba(98, 187, 70, 0.44); }
 
+        .route-card--admin { grid-column: 1 / -1; }
+        .route-card--admin::before { background: linear-gradient(90deg, #f5a623, #f7c15f); }
+        .route-card--admin .route-icon { background: linear-gradient(135deg, #f5a623, #d98a0b); box-shadow: 0 8px 22px rgba(245, 166, 35, 0.32); }
+        .route-card--admin .route-badge { color: #a56a05; background: rgba(245, 166, 35, 0.14); border-color: rgba(245, 166, 35, 0.4); }
+        .route-card--admin .route-btn { background: linear-gradient(135deg, #f5a623, #d98a0b); box-shadow: 0 8px 22px rgba(245, 166, 35, 0.30); }
+
         /* Note Box */
         .note-box {
             background: #f0fdf4; border-right: 6px solid var(--accent);
@@ -332,8 +319,7 @@
             font-size: 1rem; color: var(--text);
         }
         [data-theme="dark"] .note-box { background: rgba(98,187,70,0.08); border-color: rgba(98,187,70,0.3); }
-        .note-box strong { color: var(--accent-dark); }
-        [data-theme="dark"] .note-box strong { color: var(--accent-light); }
+        .note-box strong { color: var(--accent-text); }
 
         /* Link */
         .link {
@@ -342,7 +328,7 @@
             transition: color 0.3s ease, border-color 0.3s ease;
             word-break: break-all;
         }
-        .link:hover { color: var(--accent-dark); border-bottom-color: var(--accent-dark); }
+        .link:hover { color: var(--accent-text); border-bottom-color: var(--accent-text); }
         [data-theme="dark"] .link { color: var(--accent-light); border-bottom-color: var(--accent-light); }
         [data-theme="dark"] .link:hover { color: #fff; border-bottom-color: #fff; }
 
@@ -358,8 +344,8 @@
             transition: all var(--transition);
         }
         .info-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-        .info-card h4 {
-            color: var(--primary); font-size: 1.05rem; margin-bottom: 8px;
+        .info-card h3 {
+            color: var(--primary-text); font-size: 1.05rem; margin-bottom: 8px;
             display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
         }
         .info-card p { font-size: 0.95rem; color: var(--text-light); margin: 0; }
@@ -372,20 +358,6 @@
         }
         .guide-footer p { position: relative; z-index: 1; margin: 4px 0; font-size: 1rem; }
         .guide-footer .footer-copy { font-size: 0.9rem; opacity: 0.7; font-weight: 300; }
-
-        .guide-footer .footer-prepared {
-            position: relative; z-index: 1;
-            display: inline-flex; align-items: center; gap: 8px;
-            margin: 12px auto 4px;
-            padding: 7px 24px;
-            border-radius: 50px;
-            background: rgba(98, 187, 70, 0.22);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            font-size: 0.95rem; font-weight: 800;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-        }
-        .guide-footer .footer-prepared i { color: #bff5a8; font-size: 0.9rem; }
-        .guide-footer .footer-prepared strong { font-weight: 900; }
 
         /* Back to top */
         .back-to-top {
@@ -407,11 +379,10 @@
         }
 
         @media (max-width: 700px) {
-            .guide-content { padding: 20px 14px 40px; }
+            .guide-content { padding: 20px 14px 88px; }
             .guide-cover { padding: 40px 18px 30px; min-height: 280px; }
             .guide-cover h1 { font-size: 1.55rem; }
             .guide-cover .cover-logo { max-width: 140px; }
-            .guide-cover .cover-prepared { font-size: 0.85rem; padding: 5px 18px; margin-bottom: 12px; }
             .guide-cover .cover-subtitle { font-size: 0.95rem; }
             .section-header .num { width: 34px; height: 34px; font-size: 0.9rem; }
             .section-header h2 { font-size: 1.3rem; }
@@ -426,24 +397,100 @@
             .route-desc { font-size: 0.92rem; }
             .route-btn { font-size: 0.95rem; padding: 12px 18px; }
             .route-chip { font-size: 0.75rem; padding: 4px 11px; }
-            .guide-footer .footer-prepared { font-size: 0.85rem; padding: 6px 18px; }
         }
 
+        /* ===== شريط التنقل الموحد بين الأدلة ===== */
+        .guide-nav {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+            padding: 10px 18px 10px 84px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: relative; z-index: 2;
+        }
+        .guide-nav__brand {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--primary-text); font-weight: 900; font-size: 1rem;
+            text-decoration: none;
+        }
+        .guide-nav__links { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+        .guide-nav__links a {
+            display: inline-block; padding: 5px 14px; border-radius: 50px;
+            color: var(--text-light); font-weight: 700; font-size: 0.9rem;
+            text-decoration: none; border: 1px solid transparent;
+            transition: all 0.25s ease;
+        }
+        .guide-nav__links a:hover { color: var(--primary-text); background: rgba(0, 91, 170, 0.08); border-color: var(--border-color); }
+        .guide-nav__links a[aria-current="page"] {
+            color: #fff; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            box-shadow: 0 2px 8px rgba(0, 91, 170, 0.25);
+        }
+
+        /* ===== بديل الصور المفقودة ===== */
+        .img-fallback {
+            display: flex; align-items: center; justify-content: center;
+            max-width: 720px; margin: 10px auto; padding: 16px 20px; min-height: 96px;
+            border: 2px dashed var(--border-color); border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, rgba(0, 91, 170, 0.07), rgba(98, 187, 70, 0.10));
+            color: var(--text-light); font-weight: 700; font-size: 0.95rem; text-align: center;
+        }
+        [data-theme="dark"] .img-fallback { background: linear-gradient(135deg, rgba(0, 91, 170, 0.18), rgba(98, 187, 70, 0.12)); }
+        .guide-cover .img-fallback {
+            min-height: 0; max-width: 320px; margin: 0 0 16px; padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.35);
+            color: #fff; font-size: 0.9rem;
+        }
+
+        /* ===== احترام تفضيل تقليل الحركة ===== */
         @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
             }
+            .loader-container .loader-icon { animation: none !important; }
+        }
+
+        /* ===== أنماط الطباعة ===== */
+        @media print {
+            .loader-container, .scroll-progress, .dark-mode-toggle, .back-to-top, .guide-nav { display: none !important; }
+            :root, [data-theme="dark"] {
+                --bg: #fff; --card-bg: #fff; --text: #000; --text-light: #333;
+                --text-muted: #444; --border-color: #ccc;
+                --primary-text: #005baa; --accent-text: #2f6b2f;
+                --shadow: none; --shadow-hover: none;
+            }
+            body { background: #fff; color: #000; }
+            .guide-cover, .guide-footer { background: #fff !important; color: #000; }
+            .guide-cover::before, .guide-cover::after { display: none; }
+            .guide-cover h1 { text-shadow: none; }
+            .guide-card, .intro-banner, .note-box, .info-card, .login-highlight, .ticket-highlight, .route-card { box-shadow: none; }
+            .section { break-inside: avoid-page; }
+            .guide-table-wrap { overflow: visible; }
+            .guide-table { min-width: 0; }
+            a { color: #000; }
+        }
+
+        /* شريط التنقل على الشاشات الصغيرة */
+        @media (max-width: 700px) {
+            .guide-nav { padding: 8px 12px 8px 62px; gap: 6px 12px; }
+            .guide-nav__brand { font-size: 0.9rem; }
+            .guide-nav__links a { padding: 4px 10px; font-size: 0.8rem; }
         }
     </style>
-    <noscript><style>.loader-container { display: none !important; }</style></noscript>
 </head>
 
 <body>
 
-    <a class="skip-link" href="#main-content">تخطَّ إلى المحتوى</a>
+    <nav class="guide-nav" aria-label="التنقل بين أدلة المركز">
+        <a class="guide-nav__brand" href="index.html"><span aria-hidden="true">📚</span> بوابة الأدلة</a>
+        <ul class="guide-nav__links">
+            <li><a href="index.html" aria-current="page">الرئيسية</a></li>
+            <li><a href="students.html">دليل الطلبة</a></li>
+            <li><a href="employees.html">دليل الموظفين</a></li>
+            <li><a href="admins.html">دليل لوحة الإدارة</a></li>
+        </ul>
+    </nav>
 
     <!-- Loader -->
     <div class="loader-container" id="loader">
@@ -457,39 +504,33 @@
     <div class="scroll-progress" id="scrollProgress"></div>
 
     <!-- Dark toggle -->
-    <button class="dark-mode-toggle" id="darkModeToggle" type="button" aria-label="تفعيل الوضع الليلي" aria-pressed="false">
-        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+    <button class="dark-mode-toggle" id="darkModeToggle" type="button" aria-label="التبديل إلى الوضع الليلي">
+        <span aria-hidden="true">🌙</span>
     </button>
 
     <!-- COVER -->
     <header class="guide-cover" id="top">
-        <!-- تأكد من وضع صورة الشعار في نفس المجلد وتسميتها logo.png -->
-        <img src="logo.png" alt="شعار مركز الخدمات الطلابية الرقمي" class="cover-logo" width="1024" height="1024" onerror="this.style.display='none'" />
+        <img src="logo.png" alt="شعار مركز الخدمات الطلابية الرقمي" class="cover-logo" onerror="this.style.display='none';var d=document.createElement('div');d.className='img-fallback';d.textContent=this.alt||'صورة توضيحية غير متوفرة';this.parentNode.insertBefore(d,this.nextSibling)" />
 
-        <!-- ✅ الإعداد -->
-        <div class="cover-prepared">
-            <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
-            <span>إعداد: <strong>م. محمود الشيخ خليل</strong></span>
-        </div>
 
         <span class="cover-badge">📚 بوابة الأدلة</span>
         <h1>مركز الخدمات الطلابية الرقمي</h1>
-        <div class="cover-subtitle">اختر الدليل المناسب لك &mdash; دليل الموظفين أو دليل الطلبة</div>
+        <div class="cover-subtitle">اختر الدليل المناسب لك &mdash; دليل الموظفين أو دليل الطلبة أو دليل لوحة الإدارة</div>
     </header>
 
-    <!-- CONTENT -->
-    <main class="guide-content" id="main-content" tabindex="-1">
+    <main class="guide-content" id="main">
 
         <!-- مقدمة -->
         <div class="intro-banner">
-            <div class="intro-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+            <div class="intro-icon"><i class="fa-solid fa-diagram-project"></i></div>
             <div class="intro-body">
-                <h3>من هنا تبدأ: اختر دليلك</h3>
+                <h2>من هنا تبدأ: اختر دليلك</h2>
                 <p>
-                    هذه الصفحة هي نقطة الانطلاق إلى دليلَي مركز الخدمات الطلابية الرقمي.
+                    هذه الصفحة هي نقطة الانطلاق إلى أدلة مركز الخدمات الطلابية الرقمي.
                     إذا كنت <strong>موظفاً</strong> في الكلية، افتح <strong>دليل الموظفين</strong> لتتعلم كيفية استقبال محادثات الطلاب
                     والرد عليها وإدارتها. وإذا كنت <strong>طالباً</strong>، افتح <strong>دليل الطلبة</strong> لتتعلم كيفية فتح تذكرة تواصل
-                    ومتابعتها برقم التذكرة. كل دليل مكتوب بلغة مبسطة ومزوّد بالصور التوضيحية خطوة بخطوة.
+                    ومتابعتها برقم التذكرة. وإذا كنت <strong>عميداً أو رئيس قسم</strong>، افتح <strong>دليل لوحة الإدارة</strong>
+                    لمتابعة إحصائيات قسمك وموظفيه. كل دليل مكتوب بلغة مبسطة ومزوّد بالصور التوضيحية خطوة بخطوة.
                 </p>
             </div>
         </div>
@@ -506,14 +547,14 @@
                 <!-- دليل الموظفين -->
                 <article class="route-card route-card--employee">
                     <div class="route-head">
-                        <div class="route-icon"><i class="fa-solid fa-user-tie" aria-hidden="true"></i></div>
+                        <div class="route-icon"><i class="fa-solid fa-user-tie"></i></div>
                         <span class="route-badge">للموظفين</span>
                     </div>
 
-                    <h2>دليل الموظفين</h2>
+                    <h3>دليل الموظفين</h3>
                     <p class="route-desc">
-                        دليل استخدام كامل للموظف: تسجيل الدخول، فهم واجهة البرنامج، إدارة المحادثات
-                        (محادثاتي / غير معيّن / الكل)، الرد على الطلاب، تغيير حالة المحادثة، التعيين
+                        دليل استخدام كامل للموظف: تسجيل الدخول ببيانات الدخول المرسلة على البريد الرسمي، فهم واجهة البرنامج، إدارة المحادثات
+                        (محادثاتي / غير معيّن / الكل)، الرد على الطلاب، الرد على الطلبة الجدد وزوار الموقع، تغيير حالة المحادثة، التعيين
                         لفريق أو لموظف محدد، وتغيير كلمة المرور، والملاحظات الداخلية.
                     </p>
 
@@ -522,6 +563,7 @@
                         <a href="employees.html#interface" class="route-chip">واجهة البرنامج</a>
                         <a href="employees.html#conversations" class="route-chip">قوائم المحادثات</a>
                         <a href="employees.html#reply" class="route-chip">الرد على الطلاب</a>
+                        <a href="employees.html#new-students" class="route-chip">الطلبة الجدد</a>
                         <a href="employees.html#status" class="route-chip">حالة المحادثة</a>
                         <a href="employees.html#assign-team" class="route-chip">تعيين فريق</a>
                         <a href="employees.html#assign-employee" class="route-chip">تعيين موظف</a>
@@ -531,35 +573,68 @@
 
                     <a href="employees.html" class="route-btn">
                         فتح دليل الموظفين
-                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <i class="fa-solid fa-arrow-left"></i>
                     </a>
                 </article>
 
                 <!-- دليل الطلبة -->
                 <article class="route-card route-card--student">
                     <div class="route-head">
-                        <div class="route-icon"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i></div>
+                        <div class="route-icon"><i class="fa-solid fa-user-graduate"></i></div>
                         <span class="route-badge">للطلبة</span>
                     </div>
 
-                    <h2>دليل الطلبة</h2>
+                    <h3>دليل الطلبة</h3>
                     <p class="route-desc">
-                        دليل مبسّط للطالب: كيف يفتح تذكرة تواصل مع المركز من صفحة الهوية الرقمية،
+                        دليل مبسّط للطالب: كيف يتواصل مع المركز من تطبيق الهوية الرقمية أو من زر «تواصل معنا» في الموقع (للطلبة الجدد والزوار)،
                         وتحديد نوع القضية والجهة المستقبلة بدقة، وكتابة كامل التفاصيل، ثم استخدام
                         رقم التذكرة لمتابعة القضية والرد على الموظف المسؤول.
                     </p>
 
                     <div class="route-chips">
+                        <a href="students.html#new-students" class="route-chip">الطلبة الجدد وزوار الموقع</a>
                         <a href="students.html#digital-identity" class="route-chip">فتح تذكرة تواصل</a>
                         <a href="students.html#ticket-number" class="route-chip">رقم التذكرة</a>
                         <a href="students.html#auto-data" class="route-chip">البيانات التلقائية</a>
                         <a href="students.html#tips" class="route-chip">نصائح سريعة</a>
+                        <a href="students.html#faq" class="route-chip">أسئلة شائعة</a>
                         <a href="students.html#summary" class="route-chip">الملخص</a>
                     </div>
 
                     <a href="students.html" class="route-btn">
                         فتح دليل الطلبة
-                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </article>
+
+                <!-- دليل الإدارة -->
+                <article class="route-card route-card--admin">
+                    <div class="route-head">
+                        <div class="route-icon"><i class="fa-solid fa-chart-column"></i></div>
+                        <span class="route-badge">للعمداء ورؤساء الأقسام</span>
+                    </div>
+
+                    <h3>دليل لوحة الإدارة</h3>
+                    <p class="route-desc">
+                        دليل العميد أو رئيس القسم وإدارة المركز: الدخول إلى لوحة الإدارة، قراءة
+                        إحصائيات القسم، معرفة من يرد من الموظفين ومن لا يرد، أين تتعثر طلبات الطلبة،
+                        الطلبة غير مكتملة بياناتهم، وصفحة قواعد التحويل والتوجيه داخل القسم.
+                    </p>
+
+                    <div class="route-chips">
+                        <a href="admins.html#login" class="route-chip">الدخول</a>
+                        <a href="admins.html#roles" class="route-chip">أنواع الحسابات</a>
+                        <a href="admins.html#dashboard" class="route-chip">لوحة القسم</a>
+                        <a href="admins.html#staff" class="route-chip">إحصائيات الموظفين</a>
+                        <a href="admins.html#stuck" class="route-chip">أين التعثر</a>
+                        <a href="admins.html#students" class="route-chip">بيانات الطلبة</a>
+                        <a href="admins.html#tree" class="route-chip">قواعد التحويل والتوجيه</a>
+                        <a href="admins.html#accounts" class="route-chip">إدارة الحسابات</a>
+                    </div>
+
+                    <a href="admins.html" class="route-btn">
+                        فتح دليل لوحة الإدارة
+                        <i class="fa-solid fa-arrow-left"></i>
                     </a>
                 </article>
 
@@ -575,24 +650,24 @@
 
             <div class="info-grid">
                 <div class="info-card" style="border-right-color: var(--primary);">
-                    <h4><i class="fa-solid fa-headset" aria-hidden="true"></i> الموظف المختص</h4>
+                    <h3><i class="fa-solid fa-headset"></i> الموظف المختص</h3>
                     <p>
                         إذا كنت تستقبل محادثات الطلاب وتتابعها داخل مركز الخدمات الطلابية الرقمي،
                         فدليلك هو <strong>دليل الموظفين</strong>.
                     </p>
                 </div>
                 <div class="info-card" style="border-right-color: var(--accent);">
-                    <h4><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> الطالب</h4>
+                    <h3><i class="fa-solid fa-graduation-cap"></i> الطالب</h3>
                     <p>
                         إذا كنت طالباً وتريد التواصل مع الكلية عبر تذكرة رسمية ومتابعتها،
                         فدليلك هو <strong>دليل الطلبة</strong>.
                     </p>
                 </div>
                 <div class="info-card" style="border-right-color: #f5a623;">
-                    <h4><i class="fa-solid fa-user-shield" aria-hidden="true"></i> مسؤول النظام</h4>
+                    <h3><i class="fa-solid fa-user-shield"></i> العميد أو رئيس القسم</h3>
                     <p>
-                        يمكنك الاطلاع على الدليلين معاً لفهم طريقة عمل المركز من جهة الموظف
-                        والطالب معاً.
+                        إذا كنت تدير عمادة أو قسماً وتريد متابعة تذاكره وأداء موظفيه،
+                        فدليلك هو <strong>دليل لوحة الإدارة</strong>.
                     </p>
                 </div>
             </div>
@@ -609,24 +684,21 @@
                 <strong>🔗 رابط مركز الخدمات الطلابية الرقمي:</strong>
                 <a href="https://help.ucas.edu.ps" target="_blank" rel="noopener" class="link">https://help.ucas.edu.ps</a>
                 <br />
+                <strong>📊 لوحة الإدارة (للعمداء ورؤساء الأقسام):</strong>
+                <a href="https://help.ucas.edu.ps/admin" target="_blank" rel="noopener" class="link">https://help.ucas.edu.ps/admin</a>
+                <br />
                 <strong>🎓 صفحة الهوية الرقمية للطالب:</strong>
                 <a href="https://mobile.ucas.edu.ps/app" target="_blank" rel="noopener" class="link">https://mobile.ucas.edu.ps/app</a>
             </div>
         </section>
 
     </main>
-    <!-- /main-content -->
 
     <!-- FOOTER -->
     <footer class="guide-footer">
         <p style="font-weight:700;">مركز الخدمات الطلابية الرقمي</p>
         <p style="font-size:0.95rem;">الكلية الجامعية للعلوم التطبيقية &mdash; UCAS</p>
 
-        <!-- ✅ الإعداد (أسفل) -->
-        <p class="footer-prepared">
-            <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
-            <span>إعداد: <strong>م. محمود الشيخ خليل</strong></span>
-        </p>
 
         <p class="footer-copy" style="margin-top:6px;">
             بوابة أدلة مركز الخدمات الطلابية الرقمي &bull; © 2026
@@ -635,61 +707,49 @@
 
     <!-- BACK TO TOP -->
     <a href="#top" class="back-to-top" id="backToTop" aria-label="العودة للأعلى">
-        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+        <span aria-hidden="true">↑</span>
     </a>
 
     <script>
-        // إخفاء شاشة التحميل
-        const loader = document.getElementById('loader');
-        window.addEventListener('load', () => {
-            setTimeout(() => loader.classList.add('hidden'), 400);
-        });
+        // إخفاء شاشة التحميل: عند اكتمال الموارد، ومع مهلة أمان لا تنتظر الشبكة
+        const loaderEl = document.getElementById('loader');
+        const hideLoader = () => { if (loaderEl) loaderEl.classList.add('hidden'); };
+        window.addEventListener('load', () => setTimeout(hideLoader, 400));
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => setTimeout(hideLoader, 1500));
+        } else {
+            setTimeout(hideLoader, 1500);
+        }
 
-        // الوضع الليلي/النهاري مع حفظ الاختيار
+        // الوضع الداكن/الفاتح مع حفظ التفضيل في المتصفح
+        const rootEl = document.documentElement;
         const darkToggle = document.getElementById('darkModeToggle');
-        const THEME_KEY = 'ucas-guide-theme';
-
-        function setTheme(theme) {
-            const isDark = theme === 'dark';
-            if (isDark) document.body.setAttribute('data-theme', 'dark');
-            else document.body.removeAttribute('data-theme');
-            darkToggle.innerHTML = isDark
-                ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
-                : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
-            darkToggle.setAttribute('aria-pressed', String(isDark));
-            darkToggle.setAttribute('aria-label', isDark ? 'تفعيل الوضع النهاري' : 'تفعيل الوضع الليلي');
-            try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* التخزين غير متاح */ }
-        }
-
-        let savedTheme = null;
-        try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) { /* التخزين غير متاح */ }
-        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
-
+        const applyTheme = (dark) => {
+            if (dark) rootEl.setAttribute('data-theme', 'dark');
+            else rootEl.removeAttribute('data-theme');
+            darkToggle.textContent = dark ? '☀️' : '🌙';
+            darkToggle.setAttribute('aria-label', dark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
+        };
+        applyTheme(rootEl.getAttribute('data-theme') === 'dark');
         darkToggle.addEventListener('click', () => {
-            setTheme(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+            const dark = rootEl.getAttribute('data-theme') !== 'dark';
+            applyTheme(dark);
+            try { localStorage.setItem('guide-theme', dark ? 'dark' : 'light'); } catch (e) {}
         });
 
-        // شريط تقدم القراءة
+        // شريط التقدم وزر العودة للأعلى
         const progress = document.getElementById('scrollProgress');
-        function updateProgress() {
-            const scrollTop = window.scrollY;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            progress.style.width = docHeight > 0 ? ((scrollTop / docHeight) * 100) + '%' : '0%';
-        }
-        window.addEventListener('scroll', updateProgress, { passive: true });
-        window.addEventListener('resize', updateProgress, { passive: true });
-        updateProgress();
-
-        // زر العودة للأعلى
         const backBtn = document.getElementById('backToTop');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         window.addEventListener('scroll', () => {
-            backBtn.classList.toggle('visible', window.scrollY > 350);
+            const y = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            progress.style.width = (docHeight > 0 ? (y / docHeight) * 100 : 0) + '%';
+            backBtn.classList.toggle('visible', y > 350);
         }, { passive: true });
         backBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            const smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-            window.scrollTo({ top: 0, behavior: smooth });
+            window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
         });
     </script>
 

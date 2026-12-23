@@ -5,14 +5,27 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="دليل المستخدم المبسط لمركز الخدمات الطلابية الرقمي - UCAS" />
-    <meta name="author" content="م. محمود الشيخ خليل" />
     <meta name="theme-color" content="#005baa" />
     <title>دليل استخدام مركز الخدمات الطلابية الرقمي - UCAS</title>
-    <link rel="icon" href="logo.png" type="image/png" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23005baa'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='17'%20fill='none'%20stroke='%2362bb46'%20stroke-width='5'/%3E%3C/svg%3E" />
+
+    <script>
+        try {
+            if (localStorage.getItem('guide-theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        } catch (e) {}
+    </script>
+
+    <noscript>
+        <style>
+            .loader-container, .dark-mode-toggle { display: none !important; }
+        </style>
+    </noscript>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
     <style>
@@ -27,13 +40,15 @@
             --card-bg: rgba(255, 255, 255, 0.88);
             --text: #1a1a2e;
             --text-light: #4a5265;
-            --text-muted: #5c6578;
+            --text-muted: #5b6478;
             --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
             --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.14);
             --radius: 18px;
             --radius-sm: 12px;
             --transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
             --border-color: rgba(0, 91, 170, 0.12);
+            --primary-text: #005baa;
+            --accent-text: #2f6b2f;
         }
 
         [data-theme="dark"] {
@@ -45,29 +60,12 @@
             --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
             --shadow-hover: 0 16px 48px rgba(0, 0, 0, 0.7);
             --border-color: rgba(255, 255, 255, 0.08);
+            --primary-text: #7cbcff;
+            --accent-text: #7bd45e;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        img { max-width: 100%; height: auto; }
-
-        /* وصولية: رابط تجاوز إلى المحتوى */
-        .skip-link {
-            position: fixed; top: -70px; right: 16px; z-index: 100000;
-            background: var(--primary-dark); color: #fff; padding: 10px 20px;
-            border-radius: 0 0 10px 10px; font-weight: 700; text-decoration: none;
-            transition: top 0.2s ease;
-        }
-        .skip-link:focus { top: 0; }
-
-        /* وصولية: حدود تركيز واضحة */
-        a:focus-visible, button:focus-visible {
-            outline: 3px solid var(--accent-dark);
-            outline-offset: 3px;
-            border-radius: 6px;
-        }
-        [data-theme="dark"] a:focus-visible,
-        [data-theme="dark"] button:focus-visible { outline-color: var(--accent-light); }
 
         body {
             font-family: 'Cairo', sans-serif;
@@ -91,7 +89,7 @@
         .loader-container.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
         .loader-container .loader-content { text-align: center; color: #fff; }
         .loader-container .loader-icon { font-size: 60px; animation: pulseLoader 1.6s infinite; }
-        .loader-container .loader-text { font-size: 1.3rem; font-weight: 700; margin-top: 16px; }
+        .loader-container .loader-text { font-size: 1.3rem; font-weight: 700; margin-top: 16px; letter-spacing: 1px; }
         @keyframes pulseLoader { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.15); opacity: 0.7; } }
 
         /* Progress */
@@ -132,7 +130,7 @@
         .guide-cover .cover-badge {
             background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px); padding: 6px 28px; border-radius: 50px;
-            font-size: 0.95rem; font-weight: 700; margin-bottom: 15px;
+            font-size: 0.95rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 15px;
             border: 1px solid rgba(255, 255, 255, 0.2); display: inline-block;
             position: relative; z-index: 1;
         }
@@ -142,25 +140,10 @@
         }
         .guide-cover .cover-subtitle { font-size: 1.1rem; font-weight: 400; opacity: 0.9; position: relative; z-index: 1; }
 
-        /* ===== شارة الإعداد (فوق) ===== */
-        .guide-cover .cover-prepared {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(98, 187, 70, 0.22);
-            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-            padding: 6px 26px; border-radius: 50px;
-            font-size: 0.95rem; font-weight: 800;
-            margin-bottom: 14px; color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-            position: relative; z-index: 1;
-        }
-        .guide-cover .cover-prepared i { color: var(--accent-light); font-size: 0.95rem; }
-        .guide-cover .cover-prepared strong { font-weight: 900; }
-
         /* Content */
         .guide-content {
-            flex: 1; max-width: 900px; margin: 0 auto;
-            padding: 40px 24px 60px; width: 100%; position: relative; z-index: 1;
+            flex: 1; max-width: 960px; margin: 0 auto;
+            padding: 40px 24px 96px; width: 100%; position: relative; z-index: 1;
         }
 
         /* Sections */
@@ -174,7 +157,7 @@
             box-shadow: 0 4px 12px rgba(0, 91, 170, 0.25);
         }
         .section-header h2 {
-            font-size: 1.6rem; font-weight: 800; color: var(--primary);
+            font-size: 1.6rem; font-weight: 800; color: var(--primary-text);
             border-bottom: 4px solid var(--accent); padding-bottom: 4px;
             display: inline-block; margin: 0;
         }
@@ -210,8 +193,9 @@
             transition: color 0.3s ease, border-color 0.3s ease;
             word-break: break-all;
         }
-        .link:hover { color: var(--accent-dark); border-bottom-color: var(--accent-dark); }
+        .link:hover { color: var(--accent-text); border-bottom-color: var(--accent-text); }
         [data-theme="dark"] .link { color: var(--accent-light); border-bottom-color: var(--accent-light); }
+        code { direction: ltr; unicode-bidi: isolate; }
         [data-theme="dark"] .link:hover { color: #fff; border-bottom-color: #fff; }
 
         /* Intro Banner */
@@ -230,7 +214,7 @@
             font-size: 24px; box-shadow: 0 4px 12px rgba(0, 91, 170, 0.3);
         }
         .intro-banner .intro-body { flex: 1; min-width: 0; }
-        .intro-banner h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 8px; }
+        .intro-banner h2 { color: var(--primary-text); font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
         .intro-banner p { color: var(--text-light); font-size: 1rem; margin: 0; }
         [data-theme="dark"] .intro-banner { background: linear-gradient(135deg, rgba(0, 91, 170, 0.12), rgba(98, 187, 70, 0.1)); }
 
@@ -280,7 +264,7 @@
             box-shadow: var(--shadow);
         }
         [data-theme="dark"] .login-highlight { background: rgba(245, 166, 35, 0.1); border-color: #f5a623; }
-        .login-highlight h3 { color: #b7791f; margin-bottom: 15px; font-size: 1.3rem; }
+        .login-highlight h3 { color: #8a5a0a; margin-bottom: 15px; font-size: 1.3rem; }
         [data-theme="dark"] .login-highlight h3 { color: #fbbf24; }
 
         .credential-item { margin-bottom: 18px; }
@@ -323,10 +307,9 @@
             padding: 12px 24px; font-size: 1.05rem; color: var(--text);
         }
         .password-example strong {
-            font-family: monospace; font-size: 1.35rem; color: var(--accent-dark);
+            font-family: monospace; font-size: 1.35rem; color: var(--accent-text);
             direction: ltr; display: inline-block; margin: 0 4px;
         }
-        [data-theme="dark"] .password-example strong { color: var(--accent-light); }
 
         /* Case check chips */
         .case-check {
@@ -404,8 +387,7 @@
             background: rgba(98, 187, 70, 0.22);
             border-color: var(--accent-light);
         }
-        .letter-box.highlight .letter-case { color: var(--accent-dark); }
-        [data-theme="dark"] .letter-box.highlight .letter-case { color: var(--accent-light); }
+        .letter-box.highlight .letter-case { color: var(--accent-text); }
 
         .login-img {
             display: block; max-width: 100%; width: 520px; margin: 20px auto 4px;
@@ -449,7 +431,7 @@
             font-size: 0.85rem; font-weight: 700; margin-left: 5px;
         }
         .status-open { background: #e2f0e2; color: #2f6b2f; }
-        .status-pending { background: #fef3e2; color: #b7791f; }
+        .status-pending { background: #fef3e2; color: #8a5a0a; }
         .status-resolved { background: #e0e7ff; color: #3730a3; }
         [data-theme="dark"] .status-open { background: #1a2a1a; color: #86ef86; }
         [data-theme="dark"] .status-pending { background: #3b2a1a; color: #fbbf24; }
@@ -463,8 +445,7 @@
             font-size: 1rem; color: var(--text);
         }
         [data-theme="dark"] .note-box { background: rgba(98,187,70,0.08); border-color: rgba(98,187,70,0.3); }
-        .note-box strong { color: var(--accent-dark); }
-        [data-theme="dark"] .note-box strong { color: var(--accent-light); }
+        .note-box strong { color: var(--accent-text); }
 
         /* Footer */
         .guide-footer {
@@ -474,31 +455,6 @@
         }
         .guide-footer p { position: relative; z-index: 1; margin: 4px 0; font-size: 1rem; }
         .guide-footer .footer-copy { font-size: 0.9rem; opacity: 0.7; font-weight: 300; }
-
-        /* ===== شارة الإعداد (أسفل) ===== */
-        .guide-footer .footer-prepared {
-            position: relative; z-index: 1;
-            display: inline-flex; align-items: center; gap: 8px;
-            margin: 12px auto 4px;
-            padding: 7px 24px;
-            border-radius: 50px;
-            background: rgba(98, 187, 70, 0.22);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            font-size: 0.95rem; font-weight: 800;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-        }
-        .guide-footer .footer-prepared i { color: #bff5a8; font-size: 0.9rem; }
-        .guide-footer .footer-prepared strong { font-weight: 900; }
-
-        .guide-footer .footer-nav { position: relative; z-index: 1; margin-top: 14px; }
-        .guide-footer .footer-nav a {
-            display: inline-flex; align-items: center; gap: 8px;
-            color: #fff; text-decoration: none; font-weight: 700; font-size: 0.95rem;
-            padding: 7px 20px; border-radius: 50px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            transition: background 0.3s ease;
-        }
-        .guide-footer .footer-nav a:hover { background: rgba(255, 255, 255, 0.15); }
 
         /* Back to top */
         .back-to-top {
@@ -515,12 +471,10 @@
         .back-to-top:hover { transform: translateY(-6px) scale(1.05); box-shadow: 0 10px 32px rgba(98, 187, 70, 0.5); }
 
         @media (max-width: 700px) {
-            .guide-content { padding: 20px 14px 40px; }
+            .guide-content { padding: 20px 14px 88px; }
             .guide-cover { padding: 40px 18px 30px; min-height: 280px; }
             .guide-cover h1 { font-size: 1.6rem; }
             .guide-cover .cover-logo { max-width: 140px; }
-            .guide-cover .cover-prepared { font-size: 0.85rem; padding: 5px 18px; margin-bottom: 12px; }
-            .guide-footer .footer-prepared { font-size: 0.85rem; padding: 6px 18px; }
             .section-header .num { width: 34px; height: 34px; font-size: 0.9rem; }
             .section-header h2 { font-size: 1.3rem; }
             .guide-card { padding: 18px; }
@@ -552,21 +506,98 @@
             .info-num { width: 22px; height: 22px; font-size: 0.78rem; }
         }
 
+        /* ===== شريط التنقل الموحد بين الأدلة ===== */
+        .guide-nav {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+            padding: 10px 18px 10px 84px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: relative; z-index: 2;
+        }
+        .guide-nav__brand {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--primary-text); font-weight: 900; font-size: 1rem;
+            text-decoration: none;
+        }
+        .guide-nav__links { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+        .guide-nav__links a {
+            display: inline-block; padding: 5px 14px; border-radius: 50px;
+            color: var(--text-light); font-weight: 700; font-size: 0.9rem;
+            text-decoration: none; border: 1px solid transparent;
+            transition: all 0.25s ease;
+        }
+        .guide-nav__links a:hover { color: var(--primary-text); background: rgba(0, 91, 170, 0.08); border-color: var(--border-color); }
+        .guide-nav__links a[aria-current="page"] {
+            color: #fff; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            box-shadow: 0 2px 8px rgba(0, 91, 170, 0.25);
+        }
+
+        /* ===== بديل الصور المفقودة ===== */
+        .img-fallback {
+            display: flex; align-items: center; justify-content: center;
+            max-width: 720px; margin: 10px auto; padding: 16px 20px; min-height: 96px;
+            border: 2px dashed var(--border-color); border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, rgba(0, 91, 170, 0.07), rgba(98, 187, 70, 0.10));
+            color: var(--text-light); font-weight: 700; font-size: 0.95rem; text-align: center;
+        }
+        [data-theme="dark"] .img-fallback { background: linear-gradient(135deg, rgba(0, 91, 170, 0.18), rgba(98, 187, 70, 0.12)); }
+        .guide-cover .img-fallback {
+            min-height: 0; max-width: 320px; margin: 0 0 16px; padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.35);
+            color: #fff; font-size: 0.9rem;
+        }
+
+        /* ===== احترام تفضيل تقليل الحركة ===== */
         @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
             }
+            .loader-container .loader-icon { animation: none !important; }
+        }
+
+        /* ===== أنماط الطباعة ===== */
+        @media print {
+            .loader-container, .scroll-progress, .dark-mode-toggle, .back-to-top, .guide-nav { display: none !important; }
+            :root, [data-theme="dark"] {
+                --bg: #fff; --card-bg: #fff; --text: #000; --text-light: #333;
+                --text-muted: #444; --border-color: #ccc;
+                --primary-text: #005baa; --accent-text: #2f6b2f;
+                --shadow: none; --shadow-hover: none;
+            }
+            body { background: #fff; color: #000; }
+            .guide-cover, .guide-footer { background: #fff !important; color: #000; }
+            .guide-cover::before, .guide-cover::after { display: none; }
+            .guide-cover h1 { text-shadow: none; }
+            .guide-card, .intro-banner, .note-box, .info-card, .login-highlight, .ticket-highlight, .route-card { box-shadow: none; }
+            .section { break-inside: avoid-page; }
+            .guide-table-wrap { overflow: visible; }
+            .guide-table { min-width: 0; }
+            a { color: #000; }
+        }
+
+        /* شريط التنقل على الشاشات الصغيرة */
+        @media (max-width: 700px) {
+            .guide-nav { padding: 8px 12px 8px 62px; gap: 6px 12px; }
+            .guide-nav__brand { font-size: 0.9rem; }
+            .guide-nav__links a { padding: 4px 10px; font-size: 0.8rem; }
         }
     </style>
-    <noscript><style>.loader-container { display: none !important; }</style></noscript>
 </head>
 
 <body>
 
-    <a class="skip-link" href="#main-content">تخطَّ إلى المحتوى</a>
+    <nav class="guide-nav" aria-label="التنقل بين أدلة المركز">
+        <a class="guide-nav__brand" href="index.html"><span aria-hidden="true">📚</span> بوابة الأدلة</a>
+        <ul class="guide-nav__links">
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="students.html">دليل الطلبة</a></li>
+            <li><a href="employees.html" aria-current="page">دليل الموظفين</a></li>
+            <li><a href="admins.html">دليل لوحة الإدارة</a></li>
+        </ul>
+    </nav>
 
     <!-- Loader -->
     <div class="loader-container" id="loader">
@@ -580,34 +611,27 @@
     <div class="scroll-progress" id="scrollProgress"></div>
 
     <!-- Dark toggle -->
-    <button class="dark-mode-toggle" id="darkModeToggle" type="button" aria-label="تفعيل الوضع الليلي" aria-pressed="false">
-        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+    <button class="dark-mode-toggle" id="darkModeToggle" type="button" aria-label="التبديل إلى الوضع الليلي">
+        <span aria-hidden="true">🌙</span>
     </button>
 
     <!-- COVER -->
     <header class="guide-cover" id="top">
-        <!-- تأكد من وضع صورة الشعار في نفس المجلد وتسميتها logo.png -->
-        <img src="logo.png" alt="شعار مركز الخدمات الطلابية الرقمي" class="cover-logo" width="1024" height="1024" onerror="this.style.display='none'" />
+        <img src="logo.png" alt="شعار مركز الخدمات الطلابية الرقمي" class="cover-logo" onerror="this.style.display='none';var d=document.createElement('div');d.className='img-fallback';d.textContent=this.alt||'صورة توضيحية غير متوفرة';this.parentNode.insertBefore(d,this.nextSibling)" />
 
-        <!-- ✅ الإعداد (فوق) -->
-        <div class="cover-prepared">
-            <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
-            <span>إعداد: <strong>م. محمود الشيخ خليل</strong></span>
-        </div>
 
         <span class="cover-badge">💬 دليل الاستخدام المبسط</span>
         <h1>دليل استخدام مركز الخدمات الطلابية الرقمي</h1>
         <div class="cover-subtitle">مركز الخدمات الطلابية الرقمي &mdash; UCAS</div>
     </header>
 
-    <!-- CONTENT -->
-    <main class="guide-content" id="main-content" tabindex="-1">
+    <main class="guide-content" id="main">
 
         <!-- ================= مقدمة: ما هو مركز الخدمات الطلابية الرقمي ================= -->
         <div class="intro-banner">
-            <div class="intro-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></div>
+            <div class="intro-icon"><i class="fa-solid fa-circle-info"></i></div>
             <div class="intro-body">
-                <h3>ما هو مركز الخدمات الطلابية الرقمي؟ ولماذا هو مهم؟</h3>
+                <h2>ما هو مركز الخدمات الطلابية الرقمي؟ ولماذا هو مهم؟</h2>
                 <p>
                     هو قناة التواصل الرسمية والمباشرة بين الطالب والموظف المختص في الكلية. من خلاله يستطيع الطالب أن يطرح استفساره أو طلبه على الموظف المسؤول مباشرةً &mdash; بدلاً من أن يتواصل مع الموظفين على مختلف وسائل التواصل الاجتماعي، أو ينتظر دوره في مجموعات واتساب أو التليجرام أو ما شابه.
                     هذا يوفّر وقت الطالب والموظف، ويضمن وصول الطلب إلى الشخص الصحيح من أول مرة، ويحافظ على خصوصية بيانات الطالب، ويُسرّع الرد وإنجاز الخدمة.
@@ -616,7 +640,7 @@
                 <!-- صورة تعريفية عن المركز -->
                 <figure class="intro-figure">
                     <img src="mock.png" alt="صورة توضيحية لمركز الخدمات الطلابية الرقمي" class="intro-img"
-                         onerror="this.parentElement.style.display='none'" width="1408" height="768" loading="lazy" decoding="async" />
+                         onerror="this.style.display='none';var d=document.createElement('div');d.className='img-fallback';d.textContent=this.alt||'صورة توضيحية غير متوفرة';this.parentNode.insertBefore(d,this.nextSibling)" />
                     <figcaption>مركز الخدمات الطلابية الرقمي &mdash; القناة الرسمية بين الطالب والموظف</figcaption>
                 </figure>
             </div>
@@ -631,7 +655,7 @@
 
             <div class="guide-card">
                 <ol class="step-list">
-                    <li data-step="1">افتح متصفح الإنترنت (Chrome أو Edge).</li>
+                    <li data-step="1">افتح متصفح الإنترنت على جهازك (Chrome أو Edge أو Firefox مثلًا).</li>
                     <li data-step="2">
                         اذهب إلى رابط مركز الخدمات الطلابية الرقمي الخاص بالمؤسسة:
                         <a href="https://help.ucas.edu.ps" target="_blank" rel="noopener" class="link">https://help.ucas.edu.ps</a>
@@ -645,85 +669,29 @@
                 <h3>🔑 بيانات الدخول الخاصة بك</h3>
 
                 <div class="credential-item">
-                    <div class="credential-label"><i class="fa-solid fa-envelope" aria-hidden="true"></i> البريد الإلكتروني</div>
-                    <div class="credential-value">user@ucas.edu.ps</div>
+                    <div class="credential-label"><i class="fa-solid fa-envelope"></i> البريد الإلكتروني</div>
+                    <div class="credential-value">بريدك الإلكتروني الرسمي على الكلية (username@ucas.edu.ps)</div>
                 </div>
 
                 <div class="credential-item">
-                    <div class="credential-label"><i class="fa-solid fa-key" aria-hidden="true"></i> كلمة المرور &mdash; تتكوّن من 3 أجزاء فقط</div>
-
-                    <div class="password-formula">
-                        <div class="formula-part">
-                            <span class="formula-value">رقمك الوظيفي</span>
-                            <span class="formula-tag">مثال: 12345</span>
-                        </div>
-                        <span class="formula-symbol">+</span>
-                        <div class="formula-part">
-                            <span class="formula-value">@</span>
-                            <span class="formula-tag">علامة آت</span>
-                        </div>
-                        <span class="formula-symbol">+</span>
-                        <div class="formula-part">
-                            <span class="formula-value">Ucas</span>
-                            <span class="formula-tag">U كبيرة + cas صغيرة</span>
-                        </div>
+                    <div class="credential-label"><i class="fa-solid fa-key"></i> كلمة المرور</div>
+                    <p style="margin: 8px 0; color: var(--text-light);">
+                        تُرسل إليك <strong>كلمة مرور مؤقتة</strong> من إدارة المركز على بريدك الإلكتروني الرسمي،
+                        في رسالة بعنوان «إنشاء حسابكم في منصة مركز الخدمات الرقمية الطلابية» أو «إعادة تعيين كلمة المرور»،
+                        وتحتوي الرسالة على: البريد الإلكتروني، وكلمة المرور المؤقتة، وروابط الدخول وتغيير كلمة المرور ودليل الموظفين.
+                    </p>
+                    <div class="note-box" style="margin-top: 10px;">
+                        <strong>⚠️ مهم جداً:</strong> كلمة المرور مؤقتة — غيّرها فور أول دخول من إعدادات حسابك. لا تشاركها مع أي شخص، ولا تكتبها في أي محادثة أو ملاحظة.
                     </div>
-
-                    <div class="password-example">
-                        مثال: رقمك الوظيفي <strong dir="ltr">12345</strong> ⟵ كلمة المرور تصبح: <strong dir="ltr">12345@Ucas</strong>
-                    </div>
-
-                    <!-- ===== ملاحظة توضّح الآلية الصحيحة لكتابة Ucas ===== -->
-                    <div class="ucas-note">
-                        <div class="ucas-note-head">
-                            <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
-                            <span>📌 ملاحظة مهمة: الآلية الصحيحة لكتابة <strong dir="ltr">Ucas</strong> في كلمة المرور</span>
-                        </div>
-
-                        <p>
-                            كلمة <strong dir="ltr">Ucas</strong> في نهاية كلمة المرور تُكتب دائماً بنمط ثابت:
-                            الحرف الأول <strong>U</strong> يجب أن يكون <strong>كبيراً (Capital)</strong>،
-                            ثم الأحرف الثلاثة <strong dir="ltr">cas</strong> يجب أن تكون <strong>صغيرة (Small)</strong>.
-                            أي تغيير في حالة أي حرف &mdash; كبير مكان صغير أو العكس &mdash; يعتبر خطأ،
-                            ولن يتمكن النظام من تسجيل دخولك.
-                        </p>
-
-                        <!-- تحليل حرف بحرف -->
-                        <div class="letter-breakdown" role="group" aria-label="طريقة كتابة Ucas حرفاً حرفاً">
-                            <div class="letter-box highlight">
-                                <span class="letter">U</span>
-                                <span class="letter-case">حرف كبير</span>
-                            </div>
-                            <div class="letter-box">
-                                <span class="letter">c</span>
-                                <span class="letter-case">حرف صغير</span>
-                            </div>
-                            <div class="letter-box">
-                                <span class="letter">a</span>
-                                <span class="letter-case">حرف صغير</span>
-                            </div>
-                            <div class="letter-box">
-                                <span class="letter">s</span>
-                                <span class="letter-case">حرف صغير</span>
-                            </div>
-                        </div>
-
-                        <!-- مقارنة: الصحيحة والخاطئة -->
-                        <div class="case-check">
-                            <span class="case-chip good">✔ <span dir="ltr">Ucas</span><span class="chip-text">صحيحة</span></span>
-                            <span class="case-chip bad">✘ <span dir="ltr">ucas</span><span class="chip-text">كل الحروف صغيرة</span></span>
-                            <span class="case-chip bad">✘ <span dir="ltr">UCAS</span><span class="chip-text">كل الحروف كبيرة</span></span>
-                            <span class="case-chip bad">✘ <span dir="ltr">uCas</span><span class="chip-text">U صغيرة و C كبيرة</span></span>
-                        </div>
-                    </div>
-
-                    <!-- صورة توضيحية لتسهيل الفهم -->
-                    <img src="login.png" alt="توضيح كتابة كلمة المرور: رقمك الوظيفي ثم @ ثم Ucas" class="login-img" onerror="this.style.display='none'" width="1900" height="1440" loading="lazy" decoding="async" />
-
                     <p class="credential-note">
-                        <strong>تذكّر دائماً:</strong> حرف <strong>U</strong> في كلمة المرور يجب أن يكون <strong>كبيراً (Capital)</strong>، وباقي الحروف <strong>cas</strong> صغيرة. هذه هي الطريقة الوحيدة التي يقبلها النظام.
+                        <strong>نسيت كلمة المرور؟</strong> تواصل مع إدارة المركز لإعادة تعيينها؛ ستصلك كلمة مرور مؤقتة جديدة على بريدك الرسمي.
                     </p>
                 </div>
+
+                <img src="login.png" alt="شاشة تسجيل الدخول: البريد الإلكتروني (1)، كلمة المرور (2)، زر الدخول (3)" class="login-img" onerror="this.style.display='none';var d=document.createElement('div');d.className='img-fallback';d.textContent=this.alt||'صورة توضيحية غير متوفرة';this.parentNode.insertBefore(d,this.nextSibling)" />
+                <p class="credential-note">
+                    <strong>خطوات الدخول:</strong> (1) أدخل بريدك الإلكتروني الرسمي، (2) أدخل كلمة المرور المؤقتة، (3) اضغط <strong>Login</strong>.
+                </p>
             </div>
         </section>
 
@@ -737,33 +705,32 @@
                 بعد الدخول، ستظهر لك شاشة مكوّنة من <strong>3 أجزاء رئيسية</strong>. الصورة أدناه توضّحها بالأرقام (1، 2، 3):
             </p>
 
-            <!-- صورة واجهة البرنامج داخل.png -->
             <figure class="inside-figure">
                 <img src="inside.png" alt="واجهة مركز الخدمات الطلابية الرقمي: شريط التنقل، قائمة المحادثات، نافذة المحادثة" class="inside-img"
-                     onerror="this.parentElement.style.display='none'" width="3072" height="1726" loading="lazy" decoding="async" />
+                     onerror="this.style.display='none';var d=document.createElement('div');d.className='img-fallback';d.textContent=this.alt||'صورة توضيحية غير متوفرة';this.parentNode.insertBefore(d,this.nextSibling)" />
                 <figcaption>الأرقام 1 و2 و3 في الصورة تقابل الأجزاء الموضحة في البطاقات أدناه.</figcaption>
             </figure>
 
             <div class="info-grid">
                 <div class="info-card">
-                    <h4>
+                    <h3>
                         <span class="info-num">1</span>
-                        <i class="fa-solid fa-bars" aria-hidden="true"></i> شريط التنقل
-                    </h4>
+                        <i class="fa-solid fa-bars"></i> شريط التنقل
+                    </h3>
                     <p>في أقصى <strong>اليمين</strong>. تستخدمه للتنقل بين صندوق الوارد، المحادثات، وجهات الاتصال.</p>
                 </div>
                 <div class="info-card">
-                    <h4>
+                    <h3>
                         <span class="info-num">2</span>
-                        <i class="fa-solid fa-list" aria-hidden="true"></i> قائمة المحادثات
-                    </h4>
+                        <i class="fa-solid fa-list"></i> قائمة المحادثات
+                    </h3>
                     <p>في <strong>الوسط</strong>. تعرض كل محادثات الطلاب. الشارة الحمراء تعني وجود رسائل جديدة غير مقروءة.</p>
                 </div>
                 <div class="info-card">
-                    <h4>
+                    <h3>
                         <span class="info-num">3</span>
-                        <i class="fa-solid fa-comments" aria-hidden="true"></i> نافذة المحادثة
-                    </h4>
+                        <i class="fa-solid fa-comments"></i> نافذة المحادثة
+                    </h3>
                     <p>الجهة <strong>اليسرى</strong>. هنا تقرأ رسائل الطالب، وتكتب ردك، وتتحكم بحالة المحادثة.</p>
                 </div>
             </div>
@@ -779,33 +746,32 @@
                 داخل قائمة المحادثات ستجد ثلاث قوائم رئيسية، وكل واحدة لها وظيفة مختلفة. مهم جداً أن تعرف الفرق بينها. الصورة أدناه توضّحها بالأرقام (1، 2، 3):
             </p>
 
-            <!-- صورة قوائم المحادثات chats.png -->
             <figure class="lesson-figure">
                 <img src="chats.png" alt="قوائم المحادثات الثلاث: محادثاتي (1)، غير معيّن (2)، الكل (3)" class="lesson-img"
-                     onerror="this.parentElement.style.display='none'" width="1208" height="1092" loading="lazy" decoding="async" />
+                     onerror="this.style.display='none';var d=document.createElement('div');d.className='img-fallback';d.textContent=this.alt||'صورة توضيحية غير متوفرة';this.parentNode.insertBefore(d,this.nextSibling)" />
                 <figcaption>الأرقام 1 و2 و3 في الصورة تقابل القوائم الموضحة في البطاقات أدناه.</figcaption>
             </figure>
 
             <div class="info-grid">
                 <div class="info-card">
-                    <h4>
+                    <h3>
                         <span class="info-num">1</span>
-                        <i class="fa-solid fa-user-check" aria-hidden="true"></i> محادثاتي
-                    </h4>
+                        <i class="fa-solid fa-user-check"></i> محادثاتي
+                    </h3>
                     <p>هذه هي المحادثات <strong>المسندة إليك أنت فقط</strong> &mdash; أي التي أنت الموظف المسؤول عنها. تابعها أولاً، وحرص على الرد عليها باستمرار.</p>
                 </div>
                 <div class="info-card" style="border-right-color: #f5a623;">
-                    <h4>
+                    <h3>
                         <span class="info-num">2</span>
-                        <i class="fa-solid fa-inbox" aria-hidden="true"></i> غير معيّن
-                    </h4>
+                        <i class="fa-solid fa-inbox"></i> غير معيّن
+                    </h3>
                     <p>محادثات <strong>جديدة لم يُسندها أي موظف بعد</strong>. إذا وجدت محادثة هنا، يمكنك أخذها (إسنادها لنفسك) بالرد عليها أو عبر زر "إسناد إليّ" (Assign to me).</p>
                 </div>
                 <div class="info-card" style="border-right-color: #8b5cf6;">
-                    <h4>
+                    <h3>
                         <span class="info-num">3</span>
-                        <i class="fa-solid fa-layer-group" aria-hidden="true"></i> الكل
-                    </h4>
+                        <i class="fa-solid fa-layer-group"></i> الكل
+                    </h3>
                     <p>تعرض <strong>جميع المحادثات</strong> في النظام، سواء كانت مسندة إليك أو لزميل آخر أو غير معيّنة. استخدمها للمتابعة العامة فقط.</p>
                 </div>
             </div>
@@ -826,26 +792,49 @@
                 <ol class="step-list">
                     <li data-step="1">من <strong>قائمة المحادثات</strong> في الوسط، اضغط على المحادثة التي تريد الرد عليها.</li>
                     <li data-step="2">يمكنك الاطلاع على معلومات الطالب وتفاصيل المشكلة بشكل كامل.</li>
-                    <li data-step="3">في <strong>صندوق الرد</strong> الموجود أسفل الشاشة، اكتب ردّك ثم اضغط على زر <strong>إرسال</strong> (Send) أو اضغط <code dir="ltr">Ctrl + Enter</code> من لوحة المفاتيح.</li>
+                    <li data-step="3">في <strong>صندوق الرد</strong> الموجود أسفل الشاشة، اكتب ردّك ثم اضغط على زر <strong>إرسال</strong> (Send) أو اضغط <code>Ctrl + Enter</code> من لوحة المفاتيح.</li>
                 </ol>
             </div>
 
-            <!-- صورة الرد على الطالب reply.png -->
             <figure class="lesson-figure">
                 <img src="reply.png" alt="خطوات الرد على الطالب: اختيار المحادثة (1)، كتابة الرد (2)، زر الإرسال (3)" class="lesson-img"
-                     onerror="this.parentElement.style.display='none'" width="2572" height="1666" loading="lazy" decoding="async" />
+                     onerror="this.style.display='none';var d=document.createElement('div');d.className='img-fallback';d.textContent=this.alt||'صورة توضيحية غير متوفرة';this.parentNode.insertBefore(d,this.nextSibling)" />
                 <figcaption>الأرقام 1 و2 و3 في الصورة تقابل الخطوات الموضحة أعلاه.</figcaption>
             </figure>
 
             <div class="note-box">
-                <strong>💡 نصيحة:</strong> إذا أردت كتابة سطر جديد داخل الرد نفسه (دون إرساله)، اضغط <code dir="ltr">Enter</code> بدلاً من <code dir="ltr">Ctrl + Enter</code>.
+                <strong>💡 نصيحة:</strong> إذا أردت كتابة سطر جديد داخل الرد نفسه (دون إرساله)، اضغط <code>Enter</code> بدلاً من <code>Ctrl + Enter</code>.
             </div>
         </section>
 
-        <!-- ================= 5. حالة المحادثة ================= -->
-        <section class="section" id="status">
+        <!-- ================= 5. الطلبة الجدد وزوار الموقع ================= -->
+        <section class="section" id="new-students">
             <div class="section-header">
                 <span class="num">5</span>
+                <h2>الطلبة الجدد وزوار الموقع (صندوق لجنة الطلبة الجدد)</h2>
+            </div>
+            <p style="color: var(--text-light); margin-bottom: 15px;">
+                الزوار والطلبة الجدد الذين لا يملكون رقماً جامعياً يراسلوننا من زر <strong>«تواصل معنا»</strong> في موقع الكلية.
+                تصل رسالتهم تلقائياً إلى <strong>صندوق لجنة الطلبة الجدد</strong> في قائمة محادثاتك، مع رقم متابعة يبدأ بـ<code dir="ltr">TKT-new-</code>.
+            </p>
+            <div class="guide-card">
+                <ol class="step-list">
+                    <li data-step="1">افتح قائمة المحادثات واختر صندوق <strong>«لجنة الطلبة الجدد»</strong> (أو تبويب «محادثاتي» إن كانت مسندة إليك).</li>
+                    <li data-step="2">اقرأ رسالة الزائر وتفاصيله، ثم اكتب ردك في صندوق الرد أسفل المحادثة وأرسله.</li>
+                    <li data-step="3">يصل ردك تلقائياً إلى الزائر في نافذة المحادثة على الموقع — لا يحتاج الزائر إلى تسجيل دخول.</li>
+                    <li data-step="4">إن احتجت تحويل الطلب إلى قسم آخر، استخدم «تعيين فريق»؛ سيُنشأ للزائر طلب في القسم الجديد ويُسند تلقائياً للموظف المختص.</li>
+                    <li data-step="5">بعد انتهاء الخدمة غيّر حالة المحادثة إلى <strong>«تم الحل»</strong>.</li>
+                </ol>
+            </div>
+            <div class="note-box">
+                <strong>💡 ملاحظة:</strong> لا يوجد للزائر رقم جامعي، لذلك لا تطلب منه بيانات دخول؛ يكفي أن ترد عليه في نفس المحادثة.
+            </div>
+        </section>
+
+        <!-- ================= 6. حالة المحادثة ================= -->
+        <section class="section" id="status">
+            <div class="section-header">
+                <span class="num">6</span>
                 <h2>ماذا تفعل بعد الانتهاء؟ (تغيير الحالة)</h2>
             </div>
             <p style="color: var(--text-light); margin-bottom: 15px;">كل محادثة لها "حالة" تخبر الفريق هل ما زالت تحتاج متابعة أم انتهت:</p>
@@ -858,10 +847,9 @@
                 </ul>
             </div>
 
-            <!-- صورة تغيير الحالة status.png -->
             <figure class="lesson-figure">
                 <img src="status.png" alt="تغيير حالة المحادثة: مفتوحة، قيد الانتظار، تم الحل" class="lesson-img"
-                     onerror="this.parentElement.style.display='none'" width="1952" height="1724" loading="lazy" decoding="async" />
+                     onerror="this.style.display='none';var d=document.createElement('div');d.className='img-fallback';d.textContent=this.alt||'صورة توضيحية غير متوفرة';this.parentNode.insertBefore(d,this.nextSibling)" />
                 <figcaption>مكان تغيير حالة المحادثة بعد الانتهاء من خدمة الطالب.</figcaption>
             </figure>
 
@@ -870,10 +858,10 @@
             </div>
         </section>
 
-        <!-- ================= 6. آلية تعيين فريق ================= -->
+        <!-- ================= 7. آلية تعيين فريق ================= -->
         <section class="section" id="assign-team">
             <div class="section-header">
-                <span class="num">6</span>
+                <span class="num">7</span>
                 <h2>آلية تعيين فريق</h2>
             </div>
             <div class="guide-card">
@@ -883,27 +871,26 @@
                 <ol class="step-list">
                     <li data-step="1">من <strong>قائمة المحادثات</strong>، اضغط على المحادثة التي تريد تعيينها لفريق.</li>
                     <li data-step="2">في نافذة المحادثة، اضغط على زر <strong>تعيين</strong> (Assign) أو <strong>إسناد</strong>.</li>
-                    <li data-step="3">اختر <strong>الفريق المناسب</strong> من القائمة المنسدلة (مثل: فريق القبول والتسجيل، فريق الشؤون الأكاديمية، وغيرها).</li>
+                    <li data-step="3">اختر <strong>الفريق المناسب</strong> من القائمة المنسدلة (مثل: فريق التسجيل، فريق الشؤون الأكاديمية، إلخ).</li>
                     <li data-step="4">اضغط على زر <strong>تأكيد</strong> أو <strong>تعيين</strong> لحفظ الاختيار.</li>
                 </ol>
             </div>
 
-            <!-- صورة آلية تعيين فريق assign-team.png -->
             <figure class="lesson-figure">
                 <img src="assign-team.png" alt="آلية تعيين فريق: اختيار الفريق المناسب من القائمة" class="lesson-img"
-                     onerror="this.parentElement.style.display='none'" width="1376" height="1492" loading="lazy" decoding="async" />
+                     onerror="this.style.display='none';var d=document.createElement('div');d.className='img-fallback';d.textContent=this.alt||'صورة توضيحية غير متوفرة';this.parentNode.insertBefore(d,this.nextSibling)" />
                 <figcaption>اختيار الفريق المختص ثم تعيين المحادثة إليه.</figcaption>
             </figure>
 
             <div class="note-box">
-                <strong>💡 ملاحظة:</strong> بعد تعيين المحادثة لفريق، يستطيع أي موظف ضمن ذلك الفريق رؤيتها في قائمة "غير معيّن" أو "محادثات الفريق" حسب إعدادات النظام، ثم استلامها والرد عليها.
+                <strong>💡 ملاحظة:</strong> بعد تعيين المحادثة لفريق، يستطيع أي موظف ضمن ذلك الفريق رؤيتها في قائمة "غير معيّن" أو "محادثات الفريق" حسب إعدادات النظام، ثم استلامها والرد عليها.<br /><strong>عند التحويل لقسم آخر:</strong> ينشئ النظام محادثة جديدة في صندوق ذلك القسم ويُسندها تلقائياً للموظف المختص حسب قواعد التوجيه (التخصص/التناوب)، فتابع «محادثاتي».
             </div>
         </section>
 
-        <!-- ================= 7. آلية تعيين موظف محدد ================= -->
+        <!-- ================= 8. آلية تعيين موظف محدد ================= -->
         <section class="section" id="assign-employee">
             <div class="section-header">
-                <span class="num">7</span>
+                <span class="num">8</span>
                 <h2>آلية تعيين موظف محدد</h2>
             </div>
             <div class="guide-card">
@@ -918,10 +905,9 @@
                 </ol>
             </div>
 
-            <!-- صورة آلية تعيين موظف محدد assign-agent.png -->
             <figure class="lesson-figure">
                 <img src="assign-agent.png" alt="آلية تعيين موظف محدد: البحث عن الموظف وتعيينه" class="lesson-img"
-                     onerror="this.parentElement.style.display='none'" width="1372" height="1472" loading="lazy" decoding="async" />
+                     onerror="this.style.display='none';var d=document.createElement('div');d.className='img-fallback';d.textContent=this.alt||'صورة توضيحية غير متوفرة';this.parentNode.insertBefore(d,this.nextSibling)" />
                 <figcaption>البحث عن الموظف المحدد ثم تعيين المحادثة له.</figcaption>
             </figure>
 
@@ -930,10 +916,10 @@
             </div>
         </section>
 
-        <!-- ================= 8. آلية تغيير كلمة المرور ================= -->
+        <!-- ================= 9. آلية تغيير كلمة المرور ================= -->
         <section class="section" id="change-password">
             <div class="section-header">
-                <span class="num">8</span>
+                <span class="num">9</span>
                 <h2>آلية تغيير كلمة المرور</h2>
             </div>
             <div class="guide-card">
@@ -949,22 +935,21 @@
                 </ol>
             </div>
 
-            <!-- صورة آلية تغيير كلمة المرور reset-password.png -->
             <figure class="lesson-figure">
                 <img src="reset-password.png" alt="آلية تغيير كلمة المرور: إدخال كلمة المرور الحالية والجديدة وتأكيدها" class="lesson-img"
-                     onerror="this.parentElement.style.display='none'" width="1694" height="1536" loading="lazy" decoding="async" />
+                     onerror="this.style.display='none';var d=document.createElement('div');d.className='img-fallback';d.textContent=this.alt||'صورة توضيحية غير متوفرة';this.parentNode.insertBefore(d,this.nextSibling)" />
                 <figcaption>خطوات تغيير كلمة المرور من إعدادات الحساب.</figcaption>
             </figure>
 
             <div class="note-box">
-                <strong>⚠️ مهم:</strong> احرص على اختيار كلمة مرور قوية (تحتوي على أحرف كبيرة وصغيرة وأرقام ورموز) ولا تشاركها مع أي شخص. إذا نسيت كلمة المرور الحالية، تواصل مع مسؤول النظام لإعادة تعيينها.
+                <strong>⚠️ مهم:</strong> احرص على اختيار كلمة مرور قوية (تحتوي على أحرف كبيرة وصغيرة وأرقام ورموز) ولا تشاركها مع أي شخص. إذا نسيت كلمة المرور الحالية، تواصل مع إدارة المركز لإعادة تعيينها؛ ستصلك كلمة مرور مؤقتة جديدة على بريدك الرسمي.
             </div>
         </section>
 
-        <!-- ================= 9. الملاحظات الداخلية ================= -->
+        <!-- ================= 10. الملاحظات الداخلية ================= -->
         <section class="section" id="notes">
             <div class="section-header">
-                <span class="num">9</span>
+                <span class="num">10</span>
                 <h2>الملاحظة الداخلية (لا يراها الطالب)</h2>
             </div>
             <div class="guide-card">
@@ -972,41 +957,40 @@
                     إذا أردت كتابة ملاحظة لفريقك فقط — مثل: <em>"الطالب يطلب استرجاع مبلغ، أحتاج موافقة المدير"</em> — استخدم زر <strong>ملاحظة خاصة (Private Note)</strong> بدلاً من الرد العادي.
                 </p>
                 <p style="font-size: 1rem; color: var(--accent-dark); font-weight: 700;">
-                    <i class="fa-solid fa-eye-slash" aria-hidden="true"></i> هذه الملاحظة تظهر لزملائك فقط، ولا تصل إلى الطالب نهائياً.
+                    <i class="fa-solid fa-eye-slash"></i> هذه الملاحظة تظهر لزملائك فقط، ولا تصل إلى الطالب نهائياً.
                 </p>
             </div>
 
-            <!-- صورة الملاحظة الداخلية note.png -->
             <figure class="lesson-figure">
                 <img src="note.png" alt="زر الملاحظة الخاصة (Private Note) التي لا يراها الطالب" class="lesson-img"
-                     onerror="this.parentElement.style.display='none'" width="1230" height="1726" loading="lazy" decoding="async" />
+                     onerror="this.style.display='none';var d=document.createElement('div');d.className='img-fallback';d.textContent=this.alt||'صورة توضيحية غير متوفرة';this.parentNode.insertBefore(d,this.nextSibling)" />
                 <figcaption>زر الملاحظة الخاصة: تظهر لفريقك فقط ولا تصل إلى الطالب.</figcaption>
             </figure>
         </section>
 
-        <!-- ================= 10. تذكيرات سريعة ================= -->
+        <!-- ================= 11. تذكيرات سريعة ================= -->
         <section class="section" id="tips">
             <div class="section-header">
-                <span class="num">10</span>
+                <span class="num">11</span>
                 <h2>تذكيرات سريعة</h2>
             </div>
             <div class="info-grid">
                 <div class="info-card" style="border-right-color: var(--accent);">
-                    <h4><i class="fa-solid fa-clock" aria-hidden="true"></i> غيّر حالتك</h4>
+                    <h3><i class="fa-solid fa-clock"></i> غيّر حالتك</h3>
                     <p>إذا كنت ذاهباً للاستراحة، غيّر حالتك من "متصل (Online)" إلى "مشغول (Busy)" أو "غير متصل (Offline)".</p>
                 </div>
                 <div class="info-card" style="border-right-color: #ef4444;">
-                    <h4><i class="fa-solid fa-lock" aria-hidden="true"></i> لا تشارك كلمة المرور</h4>
+                    <h3><i class="fa-solid fa-lock"></i> لا تشارك كلمة المرور</h3>
                     <p>كلمة المرور خاصة بك وحدك. لا تعطها لأي شخص آخر.</p>
                 </div>
                 <div class="info-card" style="border-right-color: #8b5cf6;">
-                    <h4><i class="fa-solid fa-language" aria-hidden="true"></i> لغة الواجهة</h4>
+                    <h3><i class="fa-solid fa-language"></i> لغة الواجهة</h3>
                     <p>إذا ظهرت الواجهة بالإنجليزية، ابحث في إعدادات ملفك الشخصي عن خيار اللغة (Language) واختر <strong>العربية</strong>.</p>
                 </div>
             </div>
         </section>
 
-        <!-- ================= 11. ملخص في 5 خطوات ================= -->
+        <!-- ================= 12. ملخص في 5 خطوات ================= -->
         <section class="section" id="summary">
             <div class="section-header">
                 <span class="num">✓</span>
@@ -1014,9 +998,9 @@
             </div>
             <div class="guide-card" style="background: linear-gradient(135deg, rgba(0,91,170,0.05), rgba(98,187,70,0.05)); border: 2px solid var(--primary);">
                 <ol class="step-list" style="font-weight: 700;">
-                    <li data-step="1">ادخل بالبريد الوظيفي وكلمة المرور (رقمك + @ + Ucas مع U كبيرة).</li>
+                    <li data-step="1">ادخل ببريدك الإلكتروني الرسمي وكلمة المرور المؤقتة التي وصلتك من إدارة المركز، وغيّرها فور أول دخول.</li>
                     <li data-step="2">ابدأ من "محادثاتي"، وتابع "غير معيّن" للمحادثات الجديدة، و"الكل" للاطلاع العام.</li>
-                    <li data-step="3">اكتب ردّك في الصندوق أسفل المحادثة واضغط إرسال أو Ctrl + Enter.</li>
+                    <li data-step="3">اكتب ردّك في الصندوق أسفل المحادثة واضغط إرسال أو <span dir="ltr">Ctrl + Enter</span>.</li>
                     <li data-step="4">غيّر الحالة إلى "تم الحل" بعد انتهاء المحادثة.</li>
                     <li data-step="5">استخدم "الملاحظة الخاصة" للتواصل الداخلي مع فريقك فقط.</li>
                 </ol>
@@ -1024,22 +1008,12 @@
         </section>
 
     </main>
-    <!-- /main-content -->
 
     <!-- FOOTER -->
     <footer class="guide-footer">
         <p style="font-weight:700;">مركز الخدمات الطلابية الرقمي</p>
         <p style="font-size:0.95rem;">الكلية الجامعية للعلوم التطبيقية &mdash; UCAS</p>
 
-        <!-- ✅ الإعداد (أسفل) -->
-        <p class="footer-prepared">
-            <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
-            <span>إعداد: <strong>م. محمود الشيخ خليل</strong></span>
-        </p>
-
-        <p class="footer-nav">
-            <a href="index.html"><i class="fa-solid fa-house" aria-hidden="true"></i> العودة إلى بوابة الأدلة</a>
-        </p>
 
         <p class="footer-copy" style="margin-top:6px;">
             دليل المستخدم المبسط لمركز الخدمات الطلابية الرقمي &bull; © 2026
@@ -1048,61 +1022,49 @@
 
     <!-- BACK TO TOP -->
     <a href="#top" class="back-to-top" id="backToTop" aria-label="العودة للأعلى">
-        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+        <span aria-hidden="true">↑</span>
     </a>
 
     <script>
-        // إخفاء شاشة التحميل
-        const loader = document.getElementById('loader');
-        window.addEventListener('load', () => {
-            setTimeout(() => loader.classList.add('hidden'), 400);
-        });
+        // إخفاء شاشة التحميل: عند اكتمال الموارد، ومع مهلة أمان لا تنتظر الشبكة
+        const loaderEl = document.getElementById('loader');
+        const hideLoader = () => { if (loaderEl) loaderEl.classList.add('hidden'); };
+        window.addEventListener('load', () => setTimeout(hideLoader, 400));
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => setTimeout(hideLoader, 1500));
+        } else {
+            setTimeout(hideLoader, 1500);
+        }
 
-        // الوضع الليلي/النهاري مع حفظ الاختيار
+        // الوضع الداكن/الفاتح مع حفظ التفضيل في المتصفح
+        const rootEl = document.documentElement;
         const darkToggle = document.getElementById('darkModeToggle');
-        const THEME_KEY = 'ucas-guide-theme';
-
-        function setTheme(theme) {
-            const isDark = theme === 'dark';
-            if (isDark) document.body.setAttribute('data-theme', 'dark');
-            else document.body.removeAttribute('data-theme');
-            darkToggle.innerHTML = isDark
-                ? '<i class="fa-solid fa-sun" aria-hidden="true"></i>'
-                : '<i class="fa-solid fa-moon" aria-hidden="true"></i>';
-            darkToggle.setAttribute('aria-pressed', String(isDark));
-            darkToggle.setAttribute('aria-label', isDark ? 'تفعيل الوضع النهاري' : 'تفعيل الوضع الليلي');
-            try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* التخزين غير متاح */ }
-        }
-
-        let savedTheme = null;
-        try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) { /* التخزين غير متاح */ }
-        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
-
+        const applyTheme = (dark) => {
+            if (dark) rootEl.setAttribute('data-theme', 'dark');
+            else rootEl.removeAttribute('data-theme');
+            darkToggle.textContent = dark ? '☀️' : '🌙';
+            darkToggle.setAttribute('aria-label', dark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
+        };
+        applyTheme(rootEl.getAttribute('data-theme') === 'dark');
         darkToggle.addEventListener('click', () => {
-            setTheme(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+            const dark = rootEl.getAttribute('data-theme') !== 'dark';
+            applyTheme(dark);
+            try { localStorage.setItem('guide-theme', dark ? 'dark' : 'light'); } catch (e) {}
         });
 
-        // شريط تقدم القراءة
+        // شريط التقدم وزر العودة للأعلى
         const progress = document.getElementById('scrollProgress');
-        function updateProgress() {
-            const scrollTop = window.scrollY;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            progress.style.width = docHeight > 0 ? ((scrollTop / docHeight) * 100) + '%' : '0%';
-        }
-        window.addEventListener('scroll', updateProgress, { passive: true });
-        window.addEventListener('resize', updateProgress, { passive: true });
-        updateProgress();
-
-        // زر العودة للأعلى
         const backBtn = document.getElementById('backToTop');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         window.addEventListener('scroll', () => {
-            backBtn.classList.toggle('visible', window.scrollY > 350);
+            const y = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            progress.style.width = (docHeight > 0 ? (y / docHeight) * 100 : 0) + '%';
+            backBtn.classList.toggle('visible', y > 350);
         }, { passive: true });
         backBtn.addEventListener('click', (e) => {
             e.preventDefault();
-            const smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-            window.scrollTo({ top: 0, behavior: smooth });
+            window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
         });
     </script>
 
