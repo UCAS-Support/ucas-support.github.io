@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="بوابة أدلة مركز الخدمات الطلابية الرقمي - UCAS: دليل الموظفين ودليل الطلبة ودليل لوحة الإدارة" />
+    <meta name="description" content="بوابة أدلة مركز الخدمات الطلابية الرقمي - UCAS: دليل الموظفين ودليل الطلبة ودليل الزائر ودليل لوحة الإدارة" />
     <meta name="theme-color" content="#005baa" />
     <title>بوابة الأدلة - مركز الخدمات الطلابية الرقمي - UCAS</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23005baa'/%3E%3Ccircle%20cx='32'%20cy='32'%20r='17'%20fill='none'%20stroke='%2362bb46'%20stroke-width='5'/%3E%3C/svg%3E" />
@@ -488,6 +488,7 @@
             <li><a href="index.html" aria-current="page">الرئيسية</a></li>
             <li><a href="students.html">دليل الطلبة</a></li>
             <li><a href="employees.html">دليل الموظفين</a></li>
+            <li><a href="visitors.html">دليل الزائر</a></li>
             <li><a href="admins.html">دليل لوحة الإدارة</a></li>
         </ul>
     </nav>
@@ -515,7 +516,7 @@
 
         <span class="cover-badge">📚 بوابة الأدلة</span>
         <h1>مركز الخدمات الطلابية الرقمي</h1>
-        <div class="cover-subtitle">اختر الدليل المناسب لك &mdash; دليل الموظفين أو دليل الطلبة أو دليل لوحة الإدارة</div>
+        <div class="cover-subtitle">اختر الدليل المناسب لك &mdash; دليل الموظفين أو دليل الطلبة أو دليل الزائر أو دليل لوحة الإدارة</div>
     </header>
 
     <main class="guide-content" id="main">
@@ -529,7 +530,8 @@
                     هذه الصفحة هي نقطة الانطلاق إلى أدلة مركز الخدمات الطلابية الرقمي.
                     إذا كنت <strong>موظفاً</strong> في الكلية، افتح <strong>دليل الموظفين</strong> لتتعلم كيفية استقبال محادثات الطلاب
                     والرد عليها وإدارتها. وإذا كنت <strong>طالباً</strong>، افتح <strong>دليل الطلبة</strong> لتتعلم كيفية فتح تذكرة تواصل
-                    ومتابعتها برقم التذكرة. وإذا كنت <strong>عميداً أو رئيس قسم</strong>، افتح <strong>دليل لوحة الإدارة</strong>
+                    ومتابعتها برقم التذكرة. وإذا كنت <strong>طالباً جديداً أو زائراً ليس لديك رقم جامعي</strong>، افتح <strong>دليل الزائر</strong>
+                    للتواصل معنا مباشرةً من موقع الكلية. وإذا كنت <strong>عميداً أو رئيس قسم</strong>، افتح <strong>دليل لوحة الإدارة</strong>
                     لمتابعة إحصائيات قسمك وموظفيه. كل دليل مكتوب بلغة مبسطة ومزوّد بالصور التوضيحية خطوة بخطوة.
                 </p>
             </div>
@@ -586,13 +588,12 @@
 
                     <h3>دليل الطلبة</h3>
                     <p class="route-desc">
-                        دليل مبسّط للطالب: كيف يتواصل مع المركز من تطبيق الهوية الرقمية أو من زر «تواصل معنا» في الموقع (للطلبة الجدد والزوار)،
+                        دليل مبسّط للطالب المسجّل (لديه رقم جامعي): كيف يفتح تذكرة تواصل مع المركز من تطبيق الهوية الرقمية،
                         وتحديد نوع القضية والجهة المستقبلة بدقة، وكتابة كامل التفاصيل، ثم استخدام
                         رقم التذكرة لمتابعة القضية والرد على الموظف المسؤول.
                     </p>
 
                     <div class="route-chips">
-                        <a href="students.html#new-students" class="route-chip">الطلبة الجدد وزوار الموقع</a>
                         <a href="students.html#digital-identity" class="route-chip">فتح تذكرة تواصل</a>
                         <a href="students.html#ticket-number" class="route-chip">رقم التذكرة</a>
                         <a href="students.html#auto-data" class="route-chip">البيانات التلقائية</a>
@@ -603,6 +604,33 @@
 
                     <a href="students.html" class="route-btn">
                         فتح دليل الطلبة
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </article>
+
+                <!-- دليل الزائر -->
+                <article class="route-card route-card--student">
+                    <div class="route-head">
+                        <div class="route-icon"><i class="fa-solid fa-user-plus"></i></div>
+                        <span class="route-badge">للزوار والطلبة الجدد</span>
+                    </div>
+
+                    <h3>دليل الزائر</h3>
+                    <p class="route-desc">
+                        للذين ليس لديهم أرقام جامعية: كيف تراسل مركز الخدمات الطلابية الرقمي مباشرةً من زر «تواصل معنا»
+                        في موقع الكلية دون تسجيل دخول، وتتابع محادثتك برقم المتابعة، وماذا تكتب في رسالتك.
+                    </p>
+
+                    <div class="route-chips">
+                        <a href="visitors.html#contact" class="route-chip">التواصل من الموقع</a>
+                        <a href="visitors.html#follow-up" class="route-chip">رقم المتابعة</a>
+                        <a href="visitors.html#what-to-write" class="route-chip">ماذا تكتب؟</a>
+                        <a href="visitors.html#faq" class="route-chip">أسئلة شائعة</a>
+                        <a href="visitors.html#summary" class="route-chip">الملخص</a>
+                    </div>
+
+                    <a href="visitors.html" class="route-btn">
+                        فتح دليل الزائر
                         <i class="fa-solid fa-arrow-left"></i>
                     </a>
                 </article>
@@ -661,6 +689,13 @@
                     <p>
                         إذا كنت طالباً وتريد التواصل مع الكلية عبر تذكرة رسمية ومتابعتها،
                         فدليلك هو <strong>دليل الطلبة</strong>.
+                    </p>
+                </div>
+                <div class="info-card" style="border-right-color: var(--accent);">
+                    <h3><i class="fa-solid fa-user-plus"></i> الطالب الجديد أو الزائر</h3>
+                    <p>
+                        إذا لم يكن لديك رقم جامعي بعد وتريد التواصل مع الكلية،
+                        فدليلك هو <strong>دليل الزائر</strong>.
                     </p>
                 </div>
                 <div class="info-card" style="border-right-color: #f5a623;">
